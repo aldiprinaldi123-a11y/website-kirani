@@ -293,24 +293,17 @@
   }
 }
 
-/* Rotating Conic Rays inside Hero Arch */
-@keyframes kirani-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
+/* Static Conic Rays inside Hero Arch (lightweight GPU rendering) */
 .arch-rays {
   position: absolute;
   left: 50%;
   top: 62%;
-  width: 300%;
+  width: 240%;
   aspect-ratio: 1;
-  margin-left: -150%;
-  margin-top: -150%;
+  margin-left: -120%;
+  margin-top: -120%;
   border-radius: 50%;
   background: repeating-conic-gradient(var(--green) 0 7deg, var(--page-2) 7deg 16deg);
-  animation: kirani-spin 140s linear infinite;
 }
 
 :root[data-theme="light"] .arch-rays {
@@ -323,15 +316,6 @@
   background: radial-gradient(circle, #06100A 0 36%, transparent 42%) 0 0 / 9px 9px;
   -webkit-mask: linear-gradient(to top, #000 6%, transparent 56%);
   mask: linear-gradient(to top, #000 6%, transparent 56%);
-}
-
-.arch-grain {
-  position: absolute;
-  inset: 0;
-  background: #06100A;
-  -webkit-mask: var(--grain);
-  mask: var(--grain);
-  opacity: 0.38;
   pointer-events: none;
 }
 

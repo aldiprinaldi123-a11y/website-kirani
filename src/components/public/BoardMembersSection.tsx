@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Users } from 'lucide-react';
 import type { AmbalanType, BoardMember } from '@/types/database';
 import { getInitials } from '@/lib/format';
@@ -56,17 +55,10 @@ export function BoardMembersSection({ members }: BoardMembersSectionProps) {
               className={cn(
                 'relative inline-flex h-10 items-center gap-2 border-[1.5px] px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400',
                 active
-                  ? 'border-[#0A130D] text-[#0A130D]'
+                  ? 'border-[#0A130D] bg-[#E5B22B] text-[#0A130D] shadow-[3px_3px_0_#0A130D]'
                   : 'border-[var(--page-rule)] bg-[var(--page-surface)] text-[var(--page-ink)] hover:border-secondary-400'
               )}
             >
-              {active && (
-                <motion.span
-                  layoutId="board-filter-tab"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 bg-[#E5B22B]"
-                />
-              )}
               <span className="relative z-10">{tab.label}</span>
               <span
                 className={cn(

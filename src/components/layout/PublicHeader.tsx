@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Moon, Sun } from 'lucide-react';
@@ -39,9 +40,9 @@ export function PublicHeader() {
   return (
     <header
       className={cn(
-        'fixed inset-x-3 top-3 z-50 mx-auto flex h-[64px] max-w-[1280px] items-center gap-4 rounded-full px-3 pl-5 transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] sm:inset-x-6',
+        'fixed inset-x-3 top-3 z-50 mx-auto flex h-[64px] max-w-[1280px] items-center gap-4 rounded-full px-3 pl-5 transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] will-change-transform sm:inset-x-6',
         scrolled
-          ? 'border border-[var(--page-rule)] bg-[var(--glass)] shadow-[inset_0_1px_0_var(--line-hi),0_20px_40px_-22px_rgba(0,0,0,0.6)] backdrop-blur-md'
+          ? 'border border-[var(--page-rule)] bg-[var(--glass)] shadow-[inset_0_1px_0_var(--line-hi),0_20px_40px_-22px_rgba(0,0,0,0.6)] backdrop-blur-sm'
           : 'border border-transparent bg-transparent',
         hidden && !mobileOpen && '-translate-y-[140%]'
       )}
@@ -50,12 +51,13 @@ export function PublicHeader() {
         href="/"
         className="flex shrink-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400"
       >
-        <img
+        <Image
           src="/images/kirani-color.png"
           alt="Logo Ambalan KIRANI"
           width={32}
-          height={36}
-          className="h-8 w-auto shrink-0 object-contain"
+          height={37}
+          priority
+          className="h-9 w-auto shrink-0 object-contain"
         />
         <span className="silver font-sans text-xl font-extrabold tracking-[-0.04em]">
           KIRANI
@@ -121,11 +123,11 @@ export function PublicHeader() {
           <SheetContent side="right">
             <SheetHeader>
               <div className="flex items-center gap-3 pr-8">
-                <img
+                <Image
                   src="/images/kirani-color.png"
                   alt="Logo KIRANI"
                   width={32}
-                  height={36}
+                  height={37}
                   className="h-9 w-auto object-contain"
                 />
                 <div>

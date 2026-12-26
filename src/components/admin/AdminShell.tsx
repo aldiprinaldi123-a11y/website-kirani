@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -135,11 +136,11 @@ export function AdminShell({
         style={{ width: `${sidebarWidth}px` }}
       >
         <div className="flex h-16 items-center gap-3 border-b border-[var(--page-rule)] px-5">
-          <img
+          <Image
             src="/images/kirani-color.png"
             alt="Logo KIRANI"
-            width={30}
-            height={34}
+            width={32}
+            height={37}
             className="h-8 w-auto shrink-0 object-contain"
           />
           <div className="min-w-0 leading-tight">
@@ -267,7 +268,7 @@ export function AdminShell({
               <SheetContent side="left" className="p-0">
                 <SheetHeader>
                   <div className="flex items-center gap-3 pr-8">
-                    <img
+                    <Image
                       src="/images/kirani-color.png"
                       alt="Logo KIRANI"
                       width={28}

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 interface AnatomyPart {
@@ -45,7 +46,7 @@ export function LogoAnatomy() {
   return (
     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_minmax(280px,360px)_1fr]">
       {/* Callouts kiri */}
-      <div className="space-y-8">
+      <div className="space-y-8 pl-2 sm:pl-0">
         {leftParts.map((part) => {
           const active = activeNum === part.num;
           return (
@@ -61,7 +62,7 @@ export function LogoAnatomy() {
                   : 'bg-[var(--paper)] hover:-translate-y-0.5'
               )}
             >
-              <span className="absolute -left-4 -top-4 grid h-9 w-9 place-items-center rounded-full border-[2px] border-[#0A130D] bg-[#2F7D4C] text-sm font-extrabold text-[#F3F4F6]">
+              <span className="absolute -left-2 -top-3 grid h-8 w-8 place-items-center rounded-full border-[2px] border-[#0A130D] bg-[#2F7D4C] text-xs font-extrabold text-[#F3F4F6] sm:-left-4 sm:-top-4 sm:h-9 sm:w-9 sm:text-sm">
                 {part.num}
               </span>
               <h3 className="text-lg font-bold tracking-tight text-[#0A130D]">
@@ -77,11 +78,11 @@ export function LogoAnatomy() {
 
       {/* Logo tengah dengan pin bernomor */}
       <div className="relative mx-auto aspect-[4/4.6] w-full max-w-[340px] border-[3px] border-[var(--page-ink)] bg-[#FAF9F5] p-6 shadow-[10px_10px_0_#2F7D4C]">
-        <img
+        <Image
           src="/images/kirani-color.png"
           alt="Diagram filosofi elemen logo KIRANI"
           width={280}
-          height={316}
+          height={323}
           className="h-full w-full object-contain"
         />
 
@@ -108,7 +109,7 @@ export function LogoAnatomy() {
       </div>
 
       {/* Callouts kanan */}
-      <div className="space-y-8">
+      <div className="space-y-8 pl-2 sm:pl-0">
         {rightParts.map((part) => {
           const active = activeNum === part.num;
           return (
@@ -124,7 +125,7 @@ export function LogoAnatomy() {
                   : 'bg-[var(--paper)] hover:-translate-y-0.5'
               )}
             >
-              <span className="absolute -left-4 -top-4 grid h-9 w-9 place-items-center rounded-full border-[2px] border-[#0A130D] bg-[#2F7D4C] text-sm font-extrabold text-[#F3F4F6]">
+              <span className="absolute -left-2 -top-3 grid h-8 w-8 place-items-center rounded-full border-[2px] border-[#0A130D] bg-[#2F7D4C] text-xs font-extrabold text-[#F3F4F6] sm:-left-4 sm:-top-4 sm:h-9 sm:w-9 sm:text-sm">
                 {part.num}
               </span>
               <h3 className="text-lg font-bold tracking-tight text-[#0A130D]">

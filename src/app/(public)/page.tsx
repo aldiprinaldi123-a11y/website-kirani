@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight, Shield } from 'lucide-react';
 import { SCHOOL_INFO } from '@/data/ambalan-profile';
@@ -7,6 +8,7 @@ import { getEventsList, getUpcomingEventsList } from '@/services/events.service'
 import { getGalleryList } from '@/services/gallery.service';
 import { getNewsList } from '@/services/news.service';
 import { Reveal } from '@/components/motion/Reveal';
+import { LocationMapCard } from '@/components/public/LocationMapCard';
 
 export const revalidate = 60;
 
@@ -97,22 +99,21 @@ export default async function HomePage() {
                   aria-hidden="true"
                 />
 
-                {/* Inner clipped arch with rotating rays */}
+                {/* Inner clipped arch with crisp conic rays */}
                 <div className="absolute inset-0 overflow-hidden rounded-t-[999px] bg-[var(--page-2)]">
                   <div className="arch-rays" aria-hidden="true" />
                   <div className="arch-dots" aria-hidden="true" />
-                  <div className="arch-grain" aria-hidden="true" />
                 </div>
 
                 {/* Tilted Print Card holding real KIRANI Logo */}
                 <figure className="absolute left-1/2 top-[14%] z-10 w-[58%] -translate-x-1/2 -rotate-[4deg] bg-[var(--paper)] p-[4.5%] pb-0 shadow-[0_0_0_2px_#0A130D,9px_9px_0_#000]">
                   <div className="flex aspect-square items-center justify-center bg-[#FAF9F5] p-3">
-                    <img
+                    <Image
                       src="/images/kirani-color.png"
                       alt="Logo Resmi Ambalan KIRANI SMKN 1 Soreang"
                       width={190}
-                      height={214}
-                      fetchPriority="high"
+                      height={219}
+                      priority
                       className="h-full w-auto object-contain"
                     />
                   </div>
@@ -121,11 +122,11 @@ export default async function HomePage() {
                   </figcaption>
                 </figure>
 
-                {/* Crisp floating keyword plates (not superhero fluff) */}
-                <span className="absolute -left-2 top-[56%] z-20 -rotate-[10deg] border-[1.5px] border-[#0A130D] bg-[var(--paper)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[#0A130D] shadow-[3px_3px_0_#000] sm:-left-6 sm:text-sm">
+                {/* Crisp floating keyword plates (safe margins on mobile) */}
+                <span className="absolute left-1 top-[56%] z-20 -rotate-[10deg] border-[1.5px] border-[#0A130D] bg-[var(--paper)] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[#0A130D] shadow-[3px_3px_0_#000] sm:-left-6 sm:text-sm">
                   Karya
                 </span>
-                <span className="absolute -right-2 top-[30%] z-20 rotate-[9deg] border-[1.5px] border-[#0A130D] bg-[#E5B22B] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[#0A130D] shadow-[3px_3px_0_#000] sm:-right-6 sm:text-sm">
+                <span className="absolute right-1 top-[30%] z-20 rotate-[9deg] border-[1.5px] border-[#0A130D] bg-[#E5B22B] px-2.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[#0A130D] shadow-[3px_3px_0_#000] sm:-right-6 sm:text-sm">
                   Bakti
                 </span>
               </div>
@@ -200,10 +201,11 @@ export default async function HomePage() {
               </header>
               <div className="grid grid-cols-[100px_1fr] gap-4 p-5 sm:grid-cols-[120px_1fr]">
                 <div className="flex aspect-[3/4] items-center justify-center border-[1.5px] border-[#0A130D] bg-[#FAF9F5] p-2">
-                  <img
+                  <Image
                     src="/images/kirani-color.png"
                     alt="Emblem KIRANI"
-                    loading="lazy"
+                    width={120}
+                    height={138}
                     className="h-full w-auto object-contain"
                   />
                 </div>
@@ -230,12 +232,14 @@ export default async function HomePage() {
                   </div>
                 </dl>
               </div>
-              <p className="px-5 pb-4 text-xs leading-relaxed text-[#4A524D]">
-                {SCHOOL_INFO.address}
-              </p>
-              <span className="zine-stamp absolute bottom-16 right-4 text-[#1F5A36]">
-                Aktif
-              </span>
+              <div className="flex items-end justify-between gap-4 px-5 pb-4">
+                <p className="text-xs leading-relaxed text-[#4A524D]">
+                  {SCHOOL_INFO.address}
+                </p>
+                <span className="zine-stamp shrink-0 text-[#1F5A36]">
+                  Aktif
+                </span>
+              </div>
               <p className="mt-auto overflow-hidden whitespace-nowrap border-t-[1.5px] border-[#0A130D] bg-white px-4 py-2.5 font-mono text-[11px] tracking-[0.08em] text-[#0A130D]">
                 ID&lt;SMKN1SOREANG&lt;&lt;KIRANI&lt;&lt;04105&lt;04106
               </p>
@@ -282,62 +286,60 @@ export default async function HomePage() {
               </div>
             </article>
 
-            {/* 3. Kartu Belah Dua: Ki Hajar vs R.A Kartini */}
-            <article className="zine-card relative grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:col-span-4">
-              <div
-                className="flex flex-col justify-between p-5 text-[#F3F4F6]"
-                style={{
-                  background:
-                    'repeating-linear-gradient(0deg,transparent 0 21px,rgba(243,244,246,.08) 21px 22px),repeating-linear-gradient(90deg,transparent 0 21px,rgba(243,244,246,.08) 21px 22px),#0B1A11',
-                }}
-              >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A3A7AF]">
-                  03 · Putra · 04.105
-                </p>
-                <div className="my-6">
-                  <h3 className="text-2xl font-extrabold uppercase leading-none tracking-[-0.04em]">
-                    Ki Hajar Dewantara
-                  </h3>
-                  <ul className="mt-4 space-y-1 text-xs font-medium text-[#C6C9CF]">
-                    <li>&rarr; Keteladanan</li>
-                    <li>&rarr; Kedisiplinan</li>
-                    <li>&rarr; Tangguh</li>
-                  </ul>
+            {/* 3. Kartu Belah Dua (stacked vertical): Ki Hajar & R.A Kartini */}
+            <article className="zine-card flex flex-col overflow-hidden lg:col-span-4">
+              <div className="relative flex flex-1 flex-col">
+                <div
+                  className="flex flex-1 flex-col justify-between p-5 pb-9 text-[#F3F4F6]"
+                  style={{
+                    background:
+                      'repeating-linear-gradient(0deg,transparent 0 21px,rgba(243,244,246,.08) 21px 22px),repeating-linear-gradient(90deg,transparent 0 21px,rgba(243,244,246,.08) 21px 22px),#0B1A11',
+                  }}
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A3A7AF]">
+                    03 · Putra · 04.105
+                  </p>
+                  <div className="mt-3">
+                    <h3 className="text-xl font-extrabold uppercase leading-tight tracking-[-0.03em] sm:text-2xl">
+                      Ki Hajar Dewantara
+                    </h3>
+                    <p className="mt-2 text-xs font-medium text-[#C6C9CF]">
+                      Keteladanan · Kedisiplinan · Tangguh
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="zine-burst-shape pointer-events-none absolute left-1/2 top-1/2 z-10 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center bg-[#ECEEF1] text-xl font-extrabold text-[#0A130D]"
+                >
+                  &amp;
+                </span>
+
+                <div
+                  className="flex flex-1 flex-col justify-between border-t-[3px] border-[#0A130D] p-5 pt-9 text-[#F3F4F6]"
+                  style={{
+                    background:
+                      'radial-gradient(circle,rgba(10,19,13,.16) 0 28%,transparent 34%) 0 0/10px 10px,#2F7D4C',
+                  }}
+                >
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#06100A]">
+                    Putri · 04.106
+                  </p>
+                  <div className="mt-3">
+                    <h3 className="text-xl font-extrabold uppercase leading-tight tracking-[-0.03em] text-[#F3F4F6] sm:text-2xl">
+                      R.A Kartini
+                    </h3>
+                    <p className="mt-2 text-xs font-semibold text-[#ECEEF1]">
+                      Mandiri · Kreatif · Peduli Sesama
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div
-                className="flex flex-col justify-between border-t-[3px] border-[#0A130D] p-5 text-[#0A130D] sm:border-l-[3px] sm:border-t-0"
-                style={{
-                  background:
-                    'radial-gradient(circle,rgba(10,19,13,.16) 0 28%,transparent 34%) 0 0/10px 10px,#2F7D4C',
-                }}
-              >
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#06100A]">
-                  Putri · 04.106
-                </p>
-                <div className="my-6">
-                  <h3 className="text-2xl font-extrabold uppercase leading-none tracking-[-0.04em] text-[#F3F4F6]">
-                    R.A Kartini
-                  </h3>
-                  <ul className="mt-4 space-y-1 text-xs font-semibold text-[#ECEEF1]">
-                    <li>&rarr; Mandiri</li>
-                    <li>&rarr; Kreatif</li>
-                    <li>&rarr; Peduli Sesama</li>
-                  </ul>
-                </div>
-              </div>
-
-              <span
-                aria-hidden="true"
-                className="zine-burst-shape pointer-events-none absolute left-1/2 top-1/2 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center bg-[#ECEEF1] text-2xl font-extrabold text-[#0A130D] sm:grid"
-              >
-                &amp;
-              </span>
-
-              <div className="col-span-full flex items-center justify-between border-t-[3px] border-[#0A130D] bg-[var(--paper)] px-5 py-3 text-xs font-semibold text-[#0A130D]">
+              <div className="flex items-center justify-between border-t-[3px] border-[#0A130D] bg-[var(--paper)] px-5 py-3 text-xs font-semibold text-[#0A130D]">
                 <span>Dua satuan dalam satu Dewan Ambalan.</span>
-                <Link href="/profil#pengurus" className="zine-tlink">
+                <Link href="/profil#pengurus" className="zine-tlink shrink-0">
                   Pengurus
                 </Link>
               </div>
@@ -606,6 +608,32 @@ export default async function HomePage() {
                 ))}
               </div>
             )}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* BAB 4: Lokasi Pangkalan & Peta Interaktif */}
+      <section className="px-4 pb-20 pt-4 sm:px-6 sm:pb-28">
+        <div className="mx-auto max-w-[1240px]">
+          <Reveal>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--page-ink-3)]">
+                  Bab 4 · Pangkalan
+                </p>
+                <h2 className="mt-2 text-[clamp(2.1rem,4.5vw,3.8rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[var(--page-ink)]">
+                  Lokasi &amp;{' '}
+                  <em className="font-serif text-[1.08em] font-normal italic text-[var(--page-ink-accent)]">
+                    sanggar
+                  </em>
+                </h2>
+              </div>
+              <Link href="/kontak" className="zine-tlink text-sm font-semibold">
+                Info Kontak Lengkap
+              </Link>
+            </div>
+
+            <LocationMapCard compact />
           </Reveal>
         </div>
       </section>

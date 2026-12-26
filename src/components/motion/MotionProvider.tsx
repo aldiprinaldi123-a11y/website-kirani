@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 
 interface MotionProviderProps {
@@ -10,7 +9,7 @@ interface MotionProviderProps {
 
 export function MotionProvider({ children }: MotionProviderProps) {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       {children}
       <Toaster
         position="top-right"
@@ -22,6 +21,6 @@ export function MotionProvider({ children }: MotionProviderProps) {
           },
         }}
       />
-    </MotionConfig>
+    </>
   );
 }

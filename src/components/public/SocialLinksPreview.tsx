@@ -69,19 +69,19 @@ export function SocialLinksPreview() {
   };
 
   return (
-    <div className="rounded-[24px] border border-[var(--page-rule)] bg-[var(--page-surface)] px-4 py-12 text-center sm:px-8 sm:py-16">
-      <p className="text-xs font-bold uppercase tracking-wider text-[var(--page-ink-accent)]">
+    <div className="zine-card px-4 py-10 text-center sm:px-8 sm:py-14">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1F5A36]">
         Kanal Resmi
       </p>
-      <h2 className="mt-2 font-heading text-2xl font-bold text-[var(--page-ink)] sm:text-3xl">
+      <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-[#0A130D] sm:text-3xl">
         Ikuti Kegiatan Kami
       </h2>
-      <p className="mx-auto mt-2 max-w-md text-sm text-[var(--page-ink-2)]">
+      <p className="mx-auto mt-2 max-w-md text-sm text-[#4A524D]">
         Arahkan kursor ke salah satu tautan untuk melihat pratinjau kanal resmi Pramuka
         SMKN 1 Soreang.
       </p>
 
-      <div className="mt-14 flex flex-wrap items-center justify-center gap-3 sm:gap-6">
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
         {SOCIAL_ITEMS.map((item) => {
           const Icon = item.icon;
           const isHovered = hoveredId === item.id;
@@ -99,39 +99,38 @@ export function SocialLinksPreview() {
               onBlur={() => setHoveredId(null)}
               onClick={() => handleClick(item.id)}
               className={cn(
-                'relative inline-flex flex-col items-center rounded-xl px-5 py-3 transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400',
+                'relative inline-flex flex-col items-center border-[1.5px] border-transparent px-5 py-3 transition-opacity duration-200 hover:border-[#0A130D] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400',
                 isDimmed ? 'opacity-40' : 'opacity-100'
               )}
             >
-              {/* Floating 3D badge preview */}
+              {/* Floating Print-Zine badge preview */}
               <span
                 aria-hidden="true"
                 className={cn(
-                  'pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  'pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
                   isHovered ? 'opacity-100' : 'opacity-0'
                 )}
                 style={{
                   transform: isHovered
                     ? `translate(-50%, -10px) rotate(${rotation}deg) scale(1)`
                     : 'translate(-50%, 6px) rotate(0deg) scale(0.85)',
-                  filter: isHovered ? 'blur(0px)' : 'blur(2px)',
                 }}
               >
                 <span
                   className={cn(
-                    'flex h-14 w-14 items-center justify-center rounded-2xl border shadow-xl',
+                    'flex h-12 w-12 items-center justify-center border-[2px] border-[#0A130D] shadow-[4px_4px_0_#0A130D]',
                     item.badgeClass,
                     poppedId === item.id && 'social-pop-anim'
                   )}
                 >
-                  <Icon className="h-7 w-7" />
+                  <Icon className="h-6 w-6" />
                 </span>
               </span>
 
-              <span className="font-heading text-xl font-bold text-[var(--page-ink)] sm:text-2xl">
+              <span className="font-heading text-xl font-bold text-[#0A130D] sm:text-2xl">
                 {item.label}
               </span>
-              <span className="mt-0.5 text-xs font-medium text-[var(--page-ink-2)]">
+              <span className="mt-0.5 text-xs font-medium text-[#4A524D]">
                 {item.handle}
               </span>
             </a>

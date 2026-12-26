@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Clock, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { SCHOOL_INFO } from '@/data/ambalan-profile';
 import { Reveal } from '@/components/motion/Reveal';
+import { LocationMapCard } from '@/components/public/LocationMapCard';
 import { SocialLinksPreview } from '@/components/public/SocialLinksPreview';
 import { Badge } from '@/components/ui/Badge';
 
@@ -122,6 +123,10 @@ export default function KontakPage() {
             </p>
           </div>
         </div>
+      </Reveal>
+
+      <Reveal>
+        <LocationMapCard />
       </Reveal>
     </div>
   );
