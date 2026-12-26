@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, LogIn } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { AlertCircle, Eye, EyeOff, Lock, LogIn, Mail } from 'lucide-react';
 
 interface LoginFormProps {
   supabaseConfigured: boolean;
@@ -13,6 +12,7 @@ export function LoginForm({ supabaseConfigured }: LoginFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -21,7 +21,7 @@ export function LoginForm({ supabaseConfigured }: LoginFormProps) {
     setError('');
 
     if (!email.trim() || !password) {
-      setError('Email dan password wajib diisi.');
+      setError('Email dan kata sandi wajib diisi.');
       return;
     }
 
@@ -35,7 +35,7 @@ export function LoginForm({ supabaseConfigured }: LoginFormProps) {
 
       const payload = await response.json();
       if (!response.ok) {
-        setError(payload.error || 'Login gagal. Periksa email dan password Anda.');
+        setError(payload.error || 'Login gagal. Periksa email dan kata sandi Anda.');
         return;
       }
 
@@ -49,24 +49,20 @@ export function LoginForm({ supabaseConfigured }: LoginFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       {!supabaseConfigured && (
         <div
-          className="flex items-start gap-2.5 rounded-base border border-secondary-200 bg-secondary-50 p-3 text-sm text-secondary-800"
+          className="flex items-start gap-2.5 border-[1.5px] border-[#0A130D] bg-[#FEF3C7] p-3 text-sm text-[#0A130D]"
           role="alert"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-secondary-600" />
-          <p>
-            Supabase belum dikonfigurasi. Lengkapi{' '}
-            <code className="rounded bg-secondary-100 px-1 text-xs">.env.local</code>{' '}
-            sebelum melakukan login admin.
-          </p>
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#7D5D15]" />
+          <p>Layanan autentikasi belum siap. Hubungi administrator.</p>
         </div>
       )}
 
       {error && (
         <div
-          className="flex items-start gap-2.5 rounded-base border border-danger/30 bg-neutral-50 p-3 text-sm text-danger"
+          className="flex items-start gap-2.5 border-[1.5px] border-[#DC2626] bg-[#FEF2F2] p-3 text-sm font-medium text-[#991B1B]"
           role="alert"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -77,52 +73,75 @@ export function LoginForm({ supabaseConfigured }: LoginFormProps) {
       <div>
         <label
           htmlFor="admin-email"
-          className="block text-sm font-medium text-neutral-900"
+          className="block text-xs font-bold uppercase tracking-[0.1em] text-[#0A130D]"
         >
           Email Admin
         </label>
-        <input
-          id="admin-email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="pembina@smkn1soreang.sch.id"
-          required
-          disabled={loading}
-          className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-background px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:bg-neutral-100"
-        />
+        <div className="relative mt-2">
+          <Mail
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4A524D]"
+            aria-hidden="true"
+          />
+          <input
+            id="admin-email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Masukkan email admin"
+            required
+            disabled={loading}
+            className="h-11 w-full border-[1.5px] border-[#0A130D] bg-white pl-10 pr-3.5 text-sm font-medium text-[#0A130D] placeholder:font-normal placeholder:text-[#636A73] [color-scheme:light] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5A36] focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#ECEEF1] disabled:text-[#636A73]"
+          />
+        </div>
       </div>
 
       <div>
         <label
           htmlFor="admin-password"
-          className="block text-sm font-medium text-neutral-900"
+          className="block text-xs font-bold uppercase tracking-[0.1em] text-[#0A130D]"
         >
-          Password
+          Kata Sandi
         </label>
-        <input
-          id="admin-password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Masukkan password"
-          required
-          disabled={loading}
-          className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-background px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:bg-neutral-100"
-        />
+        <div className="relative mt-2">
+          <Lock
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4A524D]"
+            aria-hidden="true"
+          />
+          <input
+            id="admin-password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Masukkan kata sandi"
+            required
+            disabled={loading}
+            className="h-11 w-full border-[1.5px] border-[#0A130D] bg-white pl-10 pr-11 text-sm font-medium text-[#0A130D] placeholder:font-normal placeholder:text-[#636A73] [color-scheme:light] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5A36] focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-[#ECEEF1] disabled:text-[#636A73]"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+            className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center text-[#4A524D] transition-colors hover:bg-[#ECEEF1] hover:text-[#0A130D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5A36]"
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Eye className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
-      <Button
+      <button
         type="submit"
-        className="w-full"
-        loading={loading}
-        disabled={!supabaseConfigured}
+        disabled={loading || !supabaseConfigured}
+        className="inline-flex h-11 w-full items-center justify-center gap-2 border-[2px] border-[#0A130D] bg-[#1F5A36] px-5 text-sm font-bold text-[#F3F4F6] shadow-[4px_4px_0_#0A130D] transition-transform hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[#164428] hover:shadow-[2px_2px_0_#0A130D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B22B] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0"
       >
         <LogIn className="h-4 w-4" aria-hidden="true" />
-        Masuk ke Dashboard
-      </Button>
+        <span>{loading ? 'Memverifikasi...' : 'Masuk ke Dashboard'}</span>
+      </button>
     </form>
   );
 }

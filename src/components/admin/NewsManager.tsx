@@ -170,7 +170,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
 
       {error && !formOpen && (
         <div
-          className="flex items-center gap-2 rounded-base border border-danger/30 bg-background p-3 text-sm text-danger"
+          className="flex items-center gap-2 rounded-base border border-danger/30 bg-white p-3 text-sm text-danger"
           role="alert"
         >
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -216,7 +216,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                   value={form.title}
                   onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
                   placeholder="Contoh: Pembukaan Latihan Gabungan"
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   required
                 />
                 {fieldErrors.title && (
@@ -234,7 +234,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                   value={form.slug}
                   onChange={(e) => setForm((prev) => ({ ...prev, slug: e.target.value }))}
                   placeholder="otomatis-dari-judul"
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
                 {fieldErrors.slug && (
                   <p className="mt-1 text-xs text-danger">{fieldErrors.slug[0]}</p>
@@ -255,7 +255,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                     setForm((prev) => ({ ...prev, image_url: e.target.value }))
                   }
                   placeholder="https://..."
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
                 {fieldErrors.image_url && (
                   <p className="mt-1 text-xs text-danger">{fieldErrors.image_url[0]}</p>
@@ -276,7 +276,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, published_at: e.target.value }))
                   }
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
               </div>
             </div>
@@ -291,7 +291,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                 value={form.content}
                 onChange={(e) => setForm((prev) => ({ ...prev, content: e.target.value }))}
                 placeholder="Tulis isi berita atau pengumuman lengkap..."
-                className="mt-1.5 w-full rounded-base border border-neutral-300 bg-background p-3 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="mt-1.5 w-full rounded-base border border-neutral-300 bg-white p-3 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 required
               />
               {fieldErrors.content && (
@@ -322,7 +322,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
           description="Klik tombol Tambah Berita untuk mulai mempublikasikan informasi kegiatan."
         />
       ) : (
-        <div className="overflow-x-auto rounded-base border border-neutral-200 bg-background">
+        <div className="overflow-x-auto rounded-base border border-neutral-200 bg-white">
           <table className="w-full border-collapse text-left text-sm">
             <thead className="sticky top-0 border-b border-neutral-200 bg-neutral-50 text-neutral-700">
               <tr>

@@ -139,7 +139,7 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
                 multiple
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handleFileChange}
-                className="mt-1.5 block w-full cursor-pointer rounded-base border border-neutral-300 bg-background px-3 py-2 text-sm text-neutral-700 file:mr-3 file:rounded-base file:border-0 file:bg-primary-100 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-primary-700 hover:file:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="mt-1.5 block w-full cursor-pointer rounded-base border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-700 file:mr-3 file:rounded-base file:border-0 file:bg-primary-100 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-primary-700 hover:file:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               />
               {selectedFiles.length > 0 && (
                 <p className="mt-1.5 text-xs text-neutral-600">
@@ -163,7 +163,7 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
                 onChange={(e) => setCaption(e.target.value)}
                 placeholder="Contoh: Apel Pembukaan Latihan Gabungan"
                 maxLength={300}
-                className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               />
             </div>
           </div>
