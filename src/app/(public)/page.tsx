@@ -8,7 +8,7 @@ import { getGalleryList } from '@/services/gallery.service';
 import { getNewsList } from '@/services/news.service';
 import { Reveal } from '@/components/motion/Reveal';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [allNews, allEvents, upcomingEvents, allGallery] = await Promise.all([

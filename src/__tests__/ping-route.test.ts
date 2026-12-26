@@ -14,7 +14,7 @@ describe('GET /api/ping', () => {
       method: 'rpc_ping',
     });
 
-    const response = await GET();
+    const response = await GET(new Request('http://localhost:3000/api/ping'));
     const json = await response.json();
 
     expect(response.status).toBe(200);
@@ -32,7 +32,7 @@ describe('GET /api/ping', () => {
       error: 'Konfigurasi Supabase belum diatur pada environment variable.',
     });
 
-    const response = await GET();
+    const response = await GET(new Request('http://localhost:3000/api/ping'));
     const json = await response.json();
 
     expect(response.status).toBe(503);

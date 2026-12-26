@@ -1,10 +1,12 @@
 import crypto from 'crypto';
 import type { GalleryItem } from '@/types/database';
+import { AppError } from '@/lib/http';
 import {
   createAuthenticatedSupabaseClient,
   createPublicSupabaseClient,
 } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { validateImageMagicBytes } from '@/lib/validators/schemas';
 
 export const GALLERY_BUCKET = 'gallery';
 
@@ -68,6 +70,13 @@ export async function uploadGalleryFile(
   const ext = getSafeExtension(file.name, file.type);
   const filePath = `${new Date().getFullYear()}/${crypto.randomUUID()}.${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (!validateImageMagicBytes(buffer, file.type)) {
+    throw new AppError(
+      'Isi file tidak sesuai dengan format gambar JPG, PNG, atau WebP.',
+      400
+    );
+  }
 
   const { error } = await client.storage
     .from(GALLERY_BUCKET)

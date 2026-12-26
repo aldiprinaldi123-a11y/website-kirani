@@ -1,11 +1,31 @@
 import { NextResponse } from 'next/server';
 import { handleApiError, jsonError } from '@/lib/http';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 import { setAuthCookies } from '@/lib/supabase/auth';
 import { createPublicSupabaseClient } from '@/lib/supabase/client';
 import { loginSchema } from '@/lib/validators/schemas';
 
+const LOGIN_RATE_LIMIT = {
+  limit: 10,
+  windowMs: 15 * 60 * 1000, // 15 menit
+};
+
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limitResult = checkRateLimit(`login:${ip}`, LOGIN_RATE_LIMIT);
+    if (!limitResult.allowed) {
+      return NextResponse.json(
+        {
+          error: `Terlalu banyak percobaan login. Coba lagi dalam ${limitResult.retryAfterSec} detik.`,
+        },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(limitResult.retryAfterSec) },
+        }
+      );
+    }
+
     const body = await request.json();
     const { email, password } = loginSchema.parse(body);
 

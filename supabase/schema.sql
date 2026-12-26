@@ -122,7 +122,24 @@ $$;
 
 grant execute on function public.ping() to anon, authenticated;
 
--- 7. Row Level Security (RLS)
+-- 7. Helper cek apakah user saat ini terdaftar sebagai admin (pembina/pengurus)
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.profiles
+    where id = auth.uid()
+      and role in ('pembina', 'pengurus')
+  );
+$$;
+
+grant execute on function public.is_admin() to anon, authenticated;
+
+-- 8. Row Level Security (RLS)
 alter table public.profiles enable row level security;
 alter table public.news enable row level security;
 alter table public.events enable row level security;
@@ -144,7 +161,7 @@ create policy "Public can read news" on public.news
 
 drop policy if exists "Authenticated can manage news" on public.news;
 create policy "Authenticated can manage news" on public.news
-  for all to authenticated using (true) with check (true);
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Public can read events" on public.events;
 create policy "Public can read events" on public.events
@@ -152,7 +169,7 @@ create policy "Public can read events" on public.events
 
 drop policy if exists "Authenticated can manage events" on public.events;
 create policy "Authenticated can manage events" on public.events
-  for all to authenticated using (true) with check (true);
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Public can read gallery" on public.gallery;
 create policy "Public can read gallery" on public.gallery
@@ -160,7 +177,7 @@ create policy "Public can read gallery" on public.gallery
 
 drop policy if exists "Authenticated can manage gallery" on public.gallery;
 create policy "Authenticated can manage gallery" on public.gallery
-  for all to authenticated using (true) with check (true);
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Public can read board_members" on public.board_members;
 create policy "Public can read board_members" on public.board_members
@@ -168,9 +185,9 @@ create policy "Public can read board_members" on public.board_members
 
 drop policy if exists "Authenticated can manage board_members" on public.board_members;
 create policy "Authenticated can manage board_members" on public.board_members
-  for all to authenticated using (true) with check (true);
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
--- 8. Storage bucket "gallery" (publik baca, authenticated upload/hapus)
+-- 9. Storage bucket "gallery" (publik baca, hanya admin upload/hapus)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'gallery',
@@ -191,8 +208,8 @@ create policy "Public can view gallery images" on storage.objects
 
 drop policy if exists "Authenticated can upload gallery images" on storage.objects;
 create policy "Authenticated can upload gallery images" on storage.objects
-  for insert to authenticated with check (bucket_id = 'gallery');
+  for insert to authenticated with check (bucket_id = 'gallery' and public.is_admin());
 
 drop policy if exists "Authenticated can delete gallery images" on storage.objects;
 create policy "Authenticated can delete gallery images" on storage.objects
-  for delete to authenticated using (bucket_id = 'gallery');
+  for delete to authenticated using (bucket_id = 'gallery' and public.is_admin());

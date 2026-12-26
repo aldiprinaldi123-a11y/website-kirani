@@ -6,7 +6,7 @@ import { getEventsList } from '@/services/events.service';
 import { EventCalendar } from '@/components/calendar/EventCalendar';
 import { Reveal } from '@/components/motion/Reveal';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Jadwal & Agenda',

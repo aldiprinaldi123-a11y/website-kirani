@@ -4,7 +4,7 @@ import { getGalleryList } from '@/services/gallery.service';
 import { Reveal } from '@/components/motion/Reveal';
 import { Gallery3DFolders } from '@/components/public/Gallery3DFolders';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Galeri Foto',

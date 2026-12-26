@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { handleApiError, jsonOk } from '@/lib/http';
 import { requireAdminSession } from '@/lib/supabase/auth';
 import { uuidParamSchema } from '@/lib/validators/schemas';
@@ -15,6 +16,8 @@ export async function DELETE(_request: Request, context: RouteContext) {
     const { id } = await context.params;
     const parsedId = uuidParamSchema.parse(id);
     await removeGalleryItem(session.accessToken, parsedId);
+    revalidatePath('/');
+    revalidatePath('/galeri');
     return jsonOk({ id: parsedId }, 200, 'Foto berhasil dihapus dari galeri.');
   } catch (err) {
     return handleApiError(err);

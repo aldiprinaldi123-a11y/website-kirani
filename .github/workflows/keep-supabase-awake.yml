@@ -1,0 +1,38 @@
+name: Keep Supabase Awake
+
+on:
+  schedule:
+    # Jalankan setiap 3 hari sekali agar database Supabase Free tidak sleep (batas 7 hari)
+    - cron: '0 0 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /api/ping endpoint
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          PING_SECRET: ${{ secrets.PING_SECRET }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::notice::Secret SITE_URL belum diatur di GitHub Actions. Tambahkan SITE_URL (contoh: https://website-kirani.vercel.app) untuk mengaktifkan ping otomatis."
+            exit 0
+          fi
+
+          TARGET_URL="${SITE_URL%/}/api/ping"
+          echo "Pinging $TARGET_URL"
+
+          if [ -n "$PING_SECRET" ]; then
+            HTTP_STATUS=$(curl -s -o /tmp/ping_response.txt -w "%{http_code}" -H "x-ping-secret: $PING_SECRET" "$TARGET_URL")
+          else
+            HTTP_STATUS=$(curl -s -o /tmp/ping_response.txt -w "%{http_code}" "$TARGET_URL")
+          fi
+
+          cat /tmp/ping_response.txt
+          echo ""
+          echo "HTTP Status: $HTTP_STATUS"
+
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            exit 1
+          fi

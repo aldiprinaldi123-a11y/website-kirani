@@ -6,7 +6,7 @@ import { ArrowLeft, Calendar } from 'lucide-react';
 import { formatDateId } from '@/lib/format';
 import { getNewsDetailBySlug } from '@/services/news.service';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 interface BeritaDetailProps {
   params: Promise<{ slug: string }>;

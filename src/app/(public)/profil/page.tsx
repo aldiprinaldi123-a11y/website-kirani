@@ -12,7 +12,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { BoardMembersSection } from '@/components/public/BoardMembersSection';
 import { LogoAnatomy } from '@/components/public/LogoAnatomy';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Profil Ambalan & Filosofi Logo',

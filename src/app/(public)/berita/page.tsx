@@ -7,7 +7,7 @@ import { getNewsList } from '@/services/news.service';
 import { Reveal } from '@/components/motion/Reveal';
 import { EmptyState } from '@/components/ui/EmptyState';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Buletin & Berita',

@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { handleApiError, jsonOk } from '@/lib/http';
 import { requireAdminSession } from '@/lib/supabase/auth';
 import { uuidParamSchema } from '@/lib/validators/schemas';
@@ -16,6 +17,8 @@ export async function PATCH(request: Request, context: RouteContext) {
     const parsedId = uuidParamSchema.parse(id);
     const body = await request.json();
     const updated = await updateEventItem(session.accessToken, parsedId, body);
+    revalidatePath('/');
+    revalidatePath('/jadwal');
     return jsonOk(updated, 200, 'Jadwal kegiatan berhasil diperbarui.');
   } catch (err) {
     return handleApiError(err);
@@ -28,6 +31,8 @@ export async function DELETE(_request: Request, context: RouteContext) {
     const { id } = await context.params;
     const parsedId = uuidParamSchema.parse(id);
     await removeEventItem(session.accessToken, parsedId);
+    revalidatePath('/');
+    revalidatePath('/jadwal');
     return jsonOk({ id: parsedId }, 200, 'Jadwal kegiatan berhasil dihapus.');
   } catch (err) {
     return handleApiError(err);
