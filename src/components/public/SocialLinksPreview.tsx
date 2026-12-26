@@ -38,7 +38,7 @@ const SOCIAL_ITEMS: SocialItem[] = [
     id: 'youtube',
     label: 'YouTube',
     handle: 'Pramuka SMKN 1 Soreang',
-    href: 'https://youtube.com',
+    href: 'https://www.youtube.com/@pramuka_smkn1soreang',
     icon: Youtube,
     badgeClass: 'bg-danger text-on-primary border-danger',
     external: true,

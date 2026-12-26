@@ -59,7 +59,7 @@ export function EventCalendar({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
 
-  const nowMs = Date.now();
+  const [nowMs] = useState<number>(() => Date.now());
 
   const filteredEvents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -181,7 +181,7 @@ export function EventCalendar({
   ];
 
   return (
-    <div className="rounded-[24px] border border-neutral-200 bg-surface p-4 text-neutral-900 shadow-sm sm:p-6">
+    <div className="zine-card p-4 text-[#0A130D] [color-scheme:light] sm:p-6">
       {/* Header Navigasi & Switcher */}
       <div className="flex flex-col gap-4 border-b border-neutral-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">

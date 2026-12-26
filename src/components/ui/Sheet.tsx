@@ -36,7 +36,7 @@ const SheetContent = React.forwardRef<
     <SheetPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed inset-y-0 z-50 flex w-80 max-w-[86vw] flex-col bg-surface shadow-xl focus:outline-none',
+        'fixed inset-y-0 z-50 flex w-80 max-w-[86vw] flex-col bg-surface text-neutral-900 shadow-xl [color-scheme:light] focus:outline-none',
         side === 'right'
           ? 'right-0 border-l border-neutral-200'
           : 'left-0 border-r border-neutral-200',

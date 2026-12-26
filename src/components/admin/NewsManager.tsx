@@ -216,7 +216,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                   value={form.title}
                   onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
                   placeholder="Contoh: Pembukaan Latihan Gabungan"
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   required
                 />
                 {fieldErrors.title && (
@@ -234,7 +234,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                   value={form.slug}
                   onChange={(e) => setForm((prev) => ({ ...prev, slug: e.target.value }))}
                   placeholder="otomatis-dari-judul"
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
                 {fieldErrors.slug && (
                   <p className="mt-1 text-xs text-danger">{fieldErrors.slug[0]}</p>
@@ -255,7 +255,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                     setForm((prev) => ({ ...prev, image_url: e.target.value }))
                   }
                   placeholder="https://..."
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
                 {fieldErrors.image_url && (
                   <p className="mt-1 text-xs text-danger">{fieldErrors.image_url[0]}</p>
@@ -276,7 +276,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, published_at: e.target.value }))
                   }
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 />
               </div>
             </div>
@@ -291,7 +291,7 @@ export function NewsManager({ initialItems }: NewsManagerProps) {
                 value={form.content}
                 onChange={(e) => setForm((prev) => ({ ...prev, content: e.target.value }))}
                 placeholder="Tulis isi berita atau pengumuman lengkap..."
-                className="mt-1.5 w-full rounded-base border border-neutral-300 bg-white p-3 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="mt-1.5 w-full rounded-base border border-neutral-300 bg-white text-neutral-900 [color-scheme:light] p-3 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 required
               />
               {fieldErrors.content && (

@@ -287,7 +287,7 @@ export function EventsManager({ initialItems }: EventsManagerProps) {
                   value={form.title}
                   onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
                   placeholder="Contoh: Pelantikan Penegak Bantara"
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   required
                 />
                 {fieldErrors.title && (
@@ -310,7 +310,7 @@ export function EventsManager({ initialItems }: EventsManagerProps) {
                     setForm((prev) => ({ ...prev, location: e.target.value }))
                   }
                   placeholder="Contoh: Lapangan Utama SMKN 1 Soreang"
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   required
                 />
                 {fieldErrors.location && (
@@ -334,7 +334,7 @@ export function EventsManager({ initialItems }: EventsManagerProps) {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, date_start: e.target.value }))
                   }
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   required
                 />
                 {fieldErrors.date_start && (
@@ -356,7 +356,7 @@ export function EventsManager({ initialItems }: EventsManagerProps) {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, date_end: e.target.value }))
                   }
-                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-surface text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   required
                 />
                 {fieldErrors.date_end && (
@@ -380,7 +380,7 @@ export function EventsManager({ initialItems }: EventsManagerProps) {
                   setForm((prev) => ({ ...prev, description: e.target.value }))
                 }
                 placeholder="Catatan perlengkapan, seragam, atau agenda singkat..."
-                className="mt-1.5 w-full rounded-base border border-neutral-300 bg-surface p-3 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="mt-1.5 w-full rounded-base border border-neutral-300 bg-surface text-neutral-900 [color-scheme:light] p-3 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               />
             </div>
 
