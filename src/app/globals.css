@@ -1,0 +1,458 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary: Deep Forest Latveria / Pramuka */
+  --color-primary-50: #EEF6F1;
+  --color-primary-100: #D5E9DC;
+  --color-primary-200: #ADD4BC;
+  --color-primary-300: #76B48F;
+  --color-primary-400: #2F7D4C;
+  --color-primary-500: #1F5A36;
+  --color-primary-600: #164428;
+  --color-primary-700: #0F301C;
+  --color-primary-800: #0B1A11;
+  --color-primary-900: #06100A;
+  --color-primary-950: #030905;
+
+  /* Secondary: Kujang Gold / Brass */
+  --color-secondary-50: #FEFCE8;
+  --color-secondary-100: #FEF3C7;
+  --color-secondary-200: #FDE68A;
+  --color-secondary-300: #F5CE5E;
+  --color-secondary-400: #E5B22B;
+  --color-secondary-500: #C9A23A;
+  --color-secondary-600: #A17B1E;
+  --color-secondary-700: #7D5D15;
+  --color-secondary-800: #5E450F;
+  --color-secondary-900: #42300A;
+  --color-secondary-950: #261B05;
+
+  /* Neutral: Print Paper & Steel Charcoal */
+  --color-neutral-50: #F6F7F8;
+  --color-neutral-100: #ECEEF1;
+  --color-neutral-200: #D8DCE2;
+  --color-neutral-300: #BFC5CE;
+  --color-neutral-400: #939AA4;
+  --color-neutral-500: #636A73;
+  --color-neutral-600: #4A524D;
+  --color-neutral-700: #303733;
+  --color-neutral-800: #1B221E;
+  --color-neutral-900: #0A130D;
+  --color-neutral-950: #050906;
+
+  /* Semantic & Surface Tokens */
+  --color-background: #06100A;
+  --color-surface: #FFFFFF;
+  --color-on-primary: #F3F4F6;
+  --color-success: #16A34A;
+  --color-warning: #C9A23A;
+  --color-danger: #DC2626;
+
+  /* Radius & Typography */
+  --radius-base: 4px;
+  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+/* ============================================================================
+   DOOM x KIRANI Print-Zine Editorial Tokens (Dark Forest default + Light Paper)
+   ============================================================================ */
+:root {
+  color-scheme: dark;
+  --page: #06100A;
+  --page-2: #0B1A11;
+  --page-surface: #0B1A11;
+  --green: #1F5A36;
+  --green-2: #2F7D4C;
+  --gold: #E5B22B;
+  --paper: #ECEEF1;
+  --on-paper: #0A130D;
+  --on-paper-2: #4A524D;
+  --page-ink: #F3F4F6;
+  --page-ink-2: #C6C9CF;
+  --page-ink-3: #A3A7AF;
+  --page-ink-accent: #E5B22B;
+  --page-rule: rgba(255, 255, 255, 0.14);
+  --line-hi: rgba(255, 255, 255, 0.36);
+  --glass: rgba(8, 16, 11, 0.84);
+  --s-1: #FFFFFF;
+  --s-2: #C9CCD1;
+  --s-3: #8A8F98;
+  --chrome: linear-gradient(100deg, #FFFFFF 0%, #C9CCD1 22%, #8A8F98 40%, #FFFFFF 52%, #C9CCD1 70%, #8A8F98 86%, #FFFFFF 100%);
+  --metal: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 1px, rgba(255, 255, 255, 0.08) 1px 2px, rgba(0, 0, 0, 0.02) 2px 3px),
+    linear-gradient(180deg, #FDFDFD, #E3E5E9 30%, #B4B8BF 58%, #D9DCE0 82%, #F4F5F7);
+  --ramp-h: clamp(48px, 6vw, 96px);
+  --ramp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='120'%3E%3Ccircle cx='6' cy='6' r='0.5'/%3E%3Ccircle cx='0' cy='18' r='1.5'/%3E%3Ccircle cx='12' cy='18' r='1.5'/%3E%3Ccircle cx='6' cy='30' r='2.4'/%3E%3Ccircle cx='0' cy='42' r='3.4'/%3E%3Ccircle cx='12' cy='42' r='3.4'/%3E%3Ccircle cx='6' cy='54' r='4.3'/%3E%3Ccircle cx='0' cy='66' r='5.3'/%3E%3Ccircle cx='12' cy='66' r='5.3'/%3E%3Ccircle cx='6' cy='78' r='6.2'/%3E%3Ccircle cx='0' cy='90' r='7.2'/%3E%3Ccircle cx='12' cy='90' r='7.2'/%3E%3Ccircle cx='6' cy='102' r='8.1'/%3E%3Ccircle cx='0' cy='114' r='9'/%3E%3Ccircle cx='12' cy='114' r='9'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 2.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --star: polygon(50% 0, 59% 27%, 85% 12%, 73% 39%, 100% 46%, 75% 59%, 90% 86%, 61% 75%, 50% 100%, 39% 75%, 10% 86%, 25% 59%, 0 46%, 27% 39%, 15% 12%, 41% 27%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #ECEEF1;
+  --page-2: #DFE4E0;
+  --page-surface: #FFFFFF;
+  --paper: #FFFFFF;
+  --on-paper: #0A130D;
+  --on-paper-2: #4A524D;
+  --page-ink: #0A130D;
+  --page-ink-2: #3A443E;
+  --page-ink-3: #58635C;
+  --page-ink-accent: #1F5A36;
+  --page-rule: rgba(10, 19, 13, 0.16);
+  --line-hi: rgba(10, 19, 13, 0.25);
+  --glass: rgba(255, 255, 255, 0.9);
+  --chrome: linear-gradient(100deg, #0A130D 0%, #1F5A36 30%, #2F7D4C 55%, #0A130D 82%, #1F5A36 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--page);
+  }
+
+  body {
+    background-color: var(--page);
+    color: var(--page-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Circular View Transition for Theme Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: kirani-theme-reveal 0.65s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+
+@keyframes kirani-theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 32px));
+  }
+  to {
+    clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 32px));
+  }
+}
+
+/* Metallic Chrome Heading Text */
+.silver {
+  color: transparent;
+  background: var(--chrome);
+  background-size: 240% 100%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.silver:hover {
+  background-position: 100% 0%;
+}
+
+/* Dotted Editorial Underline Link */
+.zine-tlink {
+  text-decoration: none;
+  padding-bottom: 4px;
+  background: radial-gradient(circle, currentColor 30%, transparent 38%) 0 100% / 6px 5px repeat-x;
+}
+
+/* Brushed Metal Hard-Shadow Button */
+.zine-btn {
+  display: inline-flex;
+  align-items: stretch;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  border: 1.5px solid var(--on-paper);
+  background: var(--metal);
+  color: var(--on-paper);
+  box-shadow: 4px 4px 0 var(--green-2);
+  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.zine-btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.78em 1.05em;
+}
+
+.zine-btn .zine-btn-v {
+  background: var(--on-paper);
+  color: #F3F4F6;
+  font-weight: 500;
+}
+
+.zine-btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--green-2);
+}
+
+.zine-btn-sm > span {
+  padding: 0.62em 0.9em;
+}
+
+/* Two-part Editorial Chip */
+.zine-chip {
+  display: inline-flex;
+  align-items: stretch;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  border: 1.5px solid var(--page-ink);
+  background: var(--page);
+  color: var(--page-ink);
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.zine-chip > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55em 0.78em;
+}
+
+.zine-chip-k {
+  background: var(--page-ink);
+  color: var(--page);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+
+@layer components {
+  /* Halftone Dot Ramp Divider between sections */
+  .ramp-top {
+    position: relative;
+  }
+
+  .ramp-top::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(1px - var(--ramp-h));
+    height: var(--ramp-h);
+    background: var(--ramp-c, var(--page-2));
+    -webkit-mask: var(--ramp) 0 0 / calc(var(--ramp-h) / 10) var(--ramp-h) repeat-x;
+    mask: var(--ramp) 0 0 / calc(var(--ramp-h) / 10) var(--ramp-h) repeat-x;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Print Zine Card with hard offset shadow */
+  .zine-card {
+    position: relative;
+    background: var(--paper);
+    color: var(--on-paper);
+    border: 2.5px solid var(--on-paper);
+    box-shadow: 7px 7px 0 var(--sh, var(--green-2));
+  }
+
+  .zine-stamp {
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    border: 2.5px solid currentColor;
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transform: rotate(-10deg);
+  }
+}
+
+/* Rotating Conic Rays inside Hero Arch */
+@keyframes kirani-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.arch-rays {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 300%;
+  aspect-ratio: 1;
+  margin-left: -150%;
+  margin-top: -150%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--green) 0 7deg, var(--page-2) 7deg 16deg);
+  animation: kirani-spin 140s linear infinite;
+}
+
+:root[data-theme="light"] .arch-rays {
+  background: repeating-conic-gradient(#1F5A36 0 7deg, #133A23 7deg 16deg);
+}
+
+.arch-dots {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #06100A 0 36%, transparent 42%) 0 0 / 9px 9px;
+  -webkit-mask: linear-gradient(to top, #000 6%, transparent 56%);
+  mask: linear-gradient(to top, #000 6%, transparent 56%);
+}
+
+.arch-grain {
+  position: absolute;
+  inset: 0;
+  background: #06100A;
+  -webkit-mask: var(--grain);
+  mask: var(--grain);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+/* Newspaper Buletin Style */
+.zine-news {
+  background: var(--paper);
+  color: var(--on-paper);
+  border: 3px solid var(--on-paper);
+  box-shadow: 10px 10px 0 var(--green-2);
+}
+
+.zine-dropcap::first-letter {
+  float: left;
+  font-weight: 800;
+  font-size: 3.9em;
+  line-height: 0.78;
+  color: var(--on-paper);
+  margin: 0.04em 0.1em 0 0;
+}
+
+/* Masked Punch-Out Ticket Cards */
+.zine-ticket {
+  filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.45));
+}
+
+.zine-ticket-in {
+  display: grid;
+  grid-template-columns: 1fr 76px;
+  min-height: 148px;
+  background: var(--paper);
+  color: var(--on-paper);
+  border: 2px solid var(--on-paper);
+  -webkit-mask:
+    radial-gradient(circle 10px at calc(100% - 76px) 0, transparent 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 10px at calc(100% - 76px) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 10px at calc(100% - 76px) 0, transparent 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 10px at calc(100% - 76px) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+}
+
+.zine-ticket-hot .zine-ticket-in {
+  background: var(--metal);
+}
+
+.zine-ticket-stub {
+  border-left: 2px dashed var(--on-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zine-ticket-stub span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@layer components {
+  /* Star Burst Shape for Real Figures */
+  .zine-burst-shape {
+    clip-path: var(--star);
+  }
+}
+
+/* Anatomy Pin Pulse */
+@keyframes zine-pin-pulse {
+  50% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+.zine-pin {
+  box-shadow: 0 0 0 4px rgba(47, 125, 76, 0.35);
+  animation: zine-pin-pulse 2.4s ease-in-out infinite;
+}
+
+/* Editorial Caption Pill */
+.zine-cap {
+  display: inline-block;
+  padding: 0.45em 0.7em;
+  background: var(--paper);
+  color: var(--on-paper);
+  border: 1.5px solid var(--on-paper);
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+/* 3D Folder perspective (used by Gallery3DFolders) */
+.folder-3d-wrapper {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* Social hover pop animation */
+.social-pop-anim {
+  animation: kirani-social-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes kirani-social-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-rays,
+  .zine-pin,
+  .social-pop-anim {
+    animation: none !important;
+    transition: none !important;
+  }
+  .zine-btn {
+    transition: none !important;
+  }
+}
