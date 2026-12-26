@@ -307,12 +307,14 @@
 
 /* Masked Punch-Out Ticket Cards */
 .zine-ticket {
+  height: 100%;
   filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.45));
 }
 
 .zine-ticket-in {
   display: grid;
   grid-template-columns: 1fr 76px;
+  height: 100%;
   min-height: 148px;
   background: var(--paper);
   color: var(--on-paper);
