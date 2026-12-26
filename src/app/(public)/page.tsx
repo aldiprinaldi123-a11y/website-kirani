@@ -102,7 +102,6 @@ export default async function HomePage() {
                 {/* Inner clipped arch with crisp conic rays */}
                 <div className="absolute inset-0 overflow-hidden rounded-t-[999px] bg-[var(--page-2)]">
                   <div className="arch-rays" aria-hidden="true" />
-                  <div className="arch-dots" aria-hidden="true" />
                 </div>
 
                 {/* Tilted Print Card holding real KIRANI Logo */}
@@ -316,13 +315,7 @@ export default async function HomePage() {
                   &amp;
                 </span>
 
-                <div
-                  className="flex flex-1 flex-col justify-between border-t-[3px] border-[#0A130D] p-5 pt-9 text-[#F3F4F6]"
-                  style={{
-                    background:
-                      'radial-gradient(circle,rgba(10,19,13,.16) 0 28%,transparent 34%) 0 0/10px 10px,#2F7D4C',
-                  }}
-                >
+                <div className="flex flex-1 flex-col justify-between border-t-[3px] border-[#0A130D] bg-[#2F7D4C] p-5 pt-9 text-[#F3F4F6]">
                   <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#06100A]">
                     Putri · 04.106
                   </p>
@@ -349,10 +342,7 @@ export default async function HomePage() {
       </section>
 
       {/* ANGKA NYATA: Ledakan Star-Burst */}
-      <section
-        className="ramp-top bg-[#1F5A36] px-4 py-16 text-[#F3F4F6] sm:px-6 sm:py-24"
-        style={{ '--ramp-c': '#1F5A36' } as React.CSSProperties}
-      >
+      <section className="border-t-[3px] border-[#0A130D] bg-[#1F5A36] px-4 py-16 text-[#F3F4F6] sm:px-6 sm:py-24">
         <div className="mx-auto max-w-[1240px]">
           <Reveal>
             <h2 className="max-w-md text-[clamp(2.2rem,4.8vw,4.2rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
@@ -401,8 +391,7 @@ export default async function HomePage() {
       {/* BAB 2: BULETIN KIRANI (Koran) + TIKET AGENDA */}
       <section
         id="buletin"
-        className="ramp-top bg-[var(--page-2)] px-4 py-16 sm:px-6 sm:py-24"
-        style={{ '--ramp-c': 'var(--page-2)' } as React.CSSProperties}
+        className="border-t border-[var(--page-rule)] bg-[var(--page-2)] px-4 py-16 sm:px-6 sm:py-24"
       >
         <div className="mx-auto max-w-[1240px]">
           <Reveal>
@@ -546,10 +535,7 @@ export default async function HomePage() {
       </section>
 
       {/* BAB 3: Cuplikan Galeri Multi-Panel */}
-      <section
-        className="ramp-top bg-[var(--page)] px-4 py-16 sm:px-6 sm:py-24"
-        style={{ '--ramp-c': 'var(--page)' } as React.CSSProperties}
-      >
+      <section className="border-t border-[var(--page-rule)] bg-[var(--page)] px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-[1240px]">
           <Reveal>
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">

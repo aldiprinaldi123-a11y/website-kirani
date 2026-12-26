@@ -6,10 +6,7 @@ export function PublicFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      className="ramp-top bg-[var(--page-2)] pb-8 pt-16 text-[var(--page-ink)] sm:pt-24"
-      style={{ '--ramp-c': 'var(--page-2)' } as React.CSSProperties}
-    >
+    <footer className="border-t border-[var(--page-rule)] bg-[var(--page-2)] pb-8 pt-16 text-[var(--page-ink)] sm:pt-24">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <p
           aria-hidden="true"
