@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   },
   description:
     'Portal informasi resmi Gerakan Pramuka Pangkalan SMKN 1 Soreang, Gudep 04.105 - 04.106, Ambalan Ki Hajar Dewantara & R.A Kartini: profil ambalan, struktur pengurus, buletin berita, galeri, dan jadwal kegiatan.',
+  icons: {
+    icon: '/images/kirani-color.png',
+    shortcut: '/images/kirani-color.png',
+    apple: '/images/kirani-color.png',
+  },
 };
 
 const themeInitScript = `
