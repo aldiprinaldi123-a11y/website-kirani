@@ -177,7 +177,7 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
             )}
           >
             <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            Folder 3D
+            Tampilan Album
           </button>
           <button
             type="button"
@@ -208,7 +208,7 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
           description={
             categoryFilter === 'prestasi'
               ? 'Dokumentasi piala, sertifikat, dan capaian kejuaraan akan tampil di sini setelah Admin mengunggah foto berkategori Prestasi.'
-              : 'Album folder 3D akan terbentuk otomatis per bulan dan kategori setelah Admin mengunggah dokumentasi melalui Dashboard Admin.'
+              : 'Album dokumentasi akan terbentuk otomatis per bulan dan kategori setelah Admin mengunggah foto melalui Dashboard Admin.'
           }
         />
       ) : viewMode === 'grid' ? (

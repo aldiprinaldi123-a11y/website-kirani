@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Galeri Kegiatan & Prestasi',
   description:
-    'Dokumentasi foto kegiatan dan capaian prestasi Pramuka SMKN 1 Soreang dalam tampilan Folder 3D interaktif dan grid foto.',
+    'Dokumentasi foto kegiatan dan capaian prestasi Pramuka SMKN 1 Soreang dalam tampilan album dan grid foto.',
 };
 
 export default async function GaleriPage() {
@@ -29,7 +29,7 @@ export default async function GaleriPage() {
         </h1>
         <p className="mt-3 max-w-[68ch] text-base text-[var(--page-ink-2)]">
           Jelajahi arsip dokumentasi kegiatan rutin maupun capaian prestasi Ambalan Ki
-          Hajar Dewantara dan R.A Kartini dalam tampilan Folder 3D atau Grid Foto.
+          Hajar Dewantara dan R.A Kartini dalam tampilan Album atau Grid Foto.
         </p>
       </header>
 

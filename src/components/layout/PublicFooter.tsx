@@ -34,17 +34,17 @@ export function PublicFooter() {
               </li>
               <li>
                 <Link href="/berita" className="zine-tlink hover:text-[var(--page-ink)]">
-                  Buletin Berita
+                  Berita &amp; Pengumuman
                 </Link>
               </li>
               <li>
                 <Link href="/galeri" className="zine-tlink hover:text-[var(--page-ink)]">
-                  Galeri Folder 3D
+                  Galeri Kegiatan &amp; Prestasi
                 </Link>
               </li>
               <li>
                 <Link href="/jadwal" className="zine-tlink hover:text-[var(--page-ink)]">
-                  Kalender Kegiatan
+                  Jadwal Kegiatan
                 </Link>
               </li>
               <li>

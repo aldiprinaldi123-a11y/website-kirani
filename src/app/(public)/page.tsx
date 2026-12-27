@@ -65,9 +65,9 @@ export default async function HomePage() {
             >
               <ul className="space-y-3">
                 {[
-                  { href: '#identitas', title: 'Berkas Identitas Ambalan', sub: 'Bab 1' },
+                  { href: '#identitas', title: 'Profil & Identitas Ambalan', sub: 'Tentang Kami' },
                   { href: '/profil#filosofi', title: 'Filosofi Logo KIRANI', sub: 'Profil' },
-                  { href: '#buletin', title: 'Buletin & Agenda Terbaru', sub: 'Bab 2' },
+                  { href: '#buletin', title: 'Berita & Agenda Terbaru', sub: 'Informasi' },
                 ].map((item) => (
                   <li key={item.href} className="border-b border-[var(--page-rule)] pb-2.5">
                     <Link
@@ -159,33 +159,33 @@ export default async function HomePage() {
                 Kalender Agenda
               </Link>
               <Link href="#identitas" className="zine-btn">
-                <span>Kenali KIRANI</span>
-                <span className="zine-btn-v">3 berkas</span>
+                <span>Profil Ambalan</span>
+                <span className="zine-btn-v">Selengkapnya</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* BAB 1: Tiga Berkas Identitas Ambalan (Passport / Decree / Split Card) */}
+      {/* PROFIL PANGKALAN: Identitas Ambalan */}
       <section id="identitas" className="px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-[1240px]">
           <Reveal>
             <div className="mb-12 grid grid-cols-1 items-end gap-6 md:grid-cols-12">
               <div className="md:col-span-7">
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--page-ink-3)]">
-                  Bab 1 · Identitas
+                  Profil Pangkalan
                 </p>
                 <h2 className="mt-3 text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[var(--page-ink)]">
-                  Siapa di balik{' '}
+                  Mengenal{' '}
                   <em className="font-serif text-[1.08em] font-normal italic text-[var(--page-ink-accent)]">
-                    kujang emas
+                    Ambalan KIRANI
                   </em>
                 </h2>
               </div>
               <p className="max-w-sm text-base leading-relaxed text-[var(--page-ink-2)] md:col-span-5">
-                Tiga berkas utama Pramuka Penegak SMKN 1 Soreang: pangkalan, piagam visi,
-                dan dua satuan ambalan.
+                Informasi utama Pramuka Penegak SMKN 1 Soreang mengenai pangkalan, nilai
+                dasar, dan dua satuan ambalan.
               </p>
             </div>
           </Reveal>
@@ -231,7 +231,7 @@ export default async function HomePage() {
                   </div>
                 </dl>
               </div>
-              <div className="flex items-end justify-between gap-4 px-5 pb-4">
+              <div className="mt-auto flex items-end justify-between gap-4 px-5 pb-5">
                 <p className="text-xs leading-relaxed text-[#4A524D]">
                   {SCHOOL_INFO.address}
                 </p>
@@ -239,22 +239,19 @@ export default async function HomePage() {
                   Aktif
                 </span>
               </div>
-              <p className="mt-auto overflow-hidden whitespace-nowrap border-t-[1.5px] border-[#0A130D] bg-white px-4 py-2.5 font-mono text-[11px] tracking-[0.08em] text-[#0A130D]">
-                ID&lt;SMKN1SOREANG&lt;&lt;KIRANI&lt;&lt;04105&lt;04106
-              </p>
             </article>
 
-            {/* 2. Piagam Visi & Adat (Brushed Metal) */}
+            {/* 2. Nilai & Pedoman (Brushed Metal) */}
             <article
               className="zine-card p-3 lg:col-span-3"
               style={{ background: 'var(--metal)' }}
             >
               <div className="relative flex h-full flex-col items-center border-[1.5px] border-[#0A130D] p-5 text-center outline outline-[1.5px] outline-[#0A130D] -outline-offset-[7px]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4A524D]">
-                  02 · Piagam
+                  02 · Nilai Dasar
                 </p>
                 <h3 className="mt-2 text-2xl font-extrabold uppercase tracking-[-0.04em] text-[#0A130D]">
-                  Nilai &amp; Adat
+                  Nilai &amp; Pedoman
                 </h3>
                 <ol className="mt-5 w-full space-y-2.5 text-left text-xs leading-relaxed text-[#0A130D]">
                   <li className="grid grid-cols-[54px_1fr] gap-2 border-t border-[#4A524D]/50 pt-2">
@@ -388,7 +385,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* BAB 2: BULETIN KIRANI (Koran) + TIKET AGENDA */}
+      {/* BERITA & PENGUMUMAN + AGENDA */}
       <section
         id="buletin"
         className="border-t border-[var(--page-rule)] bg-[var(--page-2)] px-4 py-16 sm:px-6 sm:py-24"
@@ -397,18 +394,18 @@ export default async function HomePage() {
           <Reveal>
             <article className="zine-news p-5 sm:p-10">
               <div className="border-b-[3px] border-double border-[#0A130D] pb-3 text-center">
-                <b className="block text-[clamp(2.3rem,6.6vw,5.8rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.06em] text-[#0A130D]">
-                  Buletin KIRANI
+                <b className="block text-[clamp(2rem,5.4vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.05em] text-[#0A130D]">
+                  Berita &amp; Pengumuman
                 </b>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-[#0A130D] py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0A130D]">
-                <span>Edisi Resmi</span>
+                <span>Informasi Resmi</span>
                 <span>
                   {featuredNews
                     ? formatDateId(featuredNews.published_at)
                     : 'Pangkalan SMKN 1 Soreang'}
                 </span>
-                <span>Bab 2 · Berita &amp; Pengumuman</span>
+                <span>Pangkalan SMKN 1 Soreang</span>
               </div>
 
               {featuredNews ? (
@@ -479,20 +476,20 @@ export default async function HomePage() {
             </article>
           </Reveal>
 
-          {/* Tiket Agenda */}
+          {/* Agenda Kegiatan Terdekat */}
           <Reveal className="mt-14">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <h3 className="text-2xl font-bold tracking-tight text-[var(--page-ink)] sm:text-3xl">
-                Tiket{' '}
+                Agenda kegiatan{' '}
                 <em className="font-serif font-normal italic text-[var(--page-ink-accent)]">
-                  agenda terdekat
+                  terdekat
                 </em>
               </h3>
               <Link
                 href="/jadwal"
                 className="zine-tlink text-sm font-semibold text-[var(--page-ink)]"
               >
-                Buka Kalender Lengkap
+                Lihat Semua Jadwal
               </Link>
             </div>
 
@@ -534,35 +531,35 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* BAB 3: Cuplikan Galeri Multi-Panel */}
+      {/* GALERI KEGIATAN & PRESTASI */}
       <section className="border-t border-[var(--page-rule)] bg-[var(--page)] px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-[1240px]">
           <Reveal>
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--page-ink-3)]">
-                  Bab 3 · Galeri
+                  Galeri
                 </p>
                 <h2 className="mt-2 text-[clamp(2.2rem,4.8vw,4.2rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[var(--page-ink)]">
-                  Dokumentasi{' '}
+                  Kegiatan &amp;{' '}
                   <em className="font-serif text-[1.08em] font-normal italic text-[var(--page-ink-accent)]">
-                    kegiatan
+                    prestasi
                   </em>
                 </h2>
               </div>
               <Link href="/galeri" className="zine-btn zine-btn-sm">
-                <span>Buka Folder 3D</span>
+                <span>Lihat Semua Galeri</span>
               </Link>
             </div>
 
             {recentGallery.length === 0 ? (
               <div className="zine-card p-10 text-center">
                 <p className="font-serif text-2xl italic text-[#4A524D]">
-                  Album galeri masih kosong.
+                  Belum ada foto dokumentasi.
                 </p>
                 <p className="mt-2 text-sm text-[#4A524D]">
-                  Foto dokumentasi kegiatan akan tersusun otomatis dalam panel cetak &amp;
-                  folder 3D setelah Admin mengunggah gambar.
+                  Dokumentasi kegiatan dan capaian prestasi akan tampil di sini setelah
+                  Admin mengunggah foto melalui Dashboard Admin.
                 </p>
               </div>
             ) : (
@@ -598,19 +595,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* BAB 4: Lokasi Pangkalan & Peta Interaktif */}
+      {/* LOKASI PANGKALAN & PETA SEKOLAH */}
       <section className="px-4 pb-20 pt-4 sm:px-6 sm:pb-28">
         <div className="mx-auto max-w-[1240px]">
           <Reveal>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--page-ink-3)]">
-                  Bab 4 · Pangkalan
+                  Lokasi Pangkalan
                 </p>
                 <h2 className="mt-2 text-[clamp(2.1rem,4.5vw,3.8rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[var(--page-ink)]">
                   Lokasi &amp;{' '}
                   <em className="font-serif text-[1.08em] font-normal italic text-[var(--page-ink-accent)]">
-                    sanggar
+                    alamat sekolah
                   </em>
                 </h2>
               </div>
