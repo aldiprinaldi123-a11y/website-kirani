@@ -165,6 +165,12 @@ export const boardMemberUpdateSchema = boardMemberCreateSchema
     message: 'Tidak ada data yang diperbarui.',
   });
 
+export const galleryCategorySchema = z
+  .enum(['kegiatan', 'prestasi'], {
+    errorMap: () => ({ message: 'Pilih kategori Kegiatan atau Prestasi.' }),
+  })
+  .default('kegiatan');
+
 export const galleryCaptionSchema = z
   .string()
   .trim()

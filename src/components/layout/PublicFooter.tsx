@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { SCHOOL_INFO } from '@/data/ambalan-profile';
+import { KiraniFooter3D } from './KiraniFooter3D';
 
 export function PublicFooter() {
   const year = new Date().getFullYear();
@@ -8,12 +9,7 @@ export function PublicFooter() {
   return (
     <footer className="border-t border-[var(--page-rule)] bg-[var(--page-2)] pb-8 pt-16 text-[var(--page-ink)] sm:pt-24">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        <p
-          aria-hidden="true"
-          className="silver select-none text-center text-[clamp(4.2rem,21vw,16rem)] font-extrabold leading-[0.82] tracking-[-0.06em]"
-        >
-          KIRANI
-        </p>
+        <KiraniFooter3D />
 
         <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[var(--page-rule)] pt-8 sm:grid-cols-3">
           <div>

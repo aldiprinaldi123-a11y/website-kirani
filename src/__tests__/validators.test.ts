@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   boardMemberCreateSchema,
   eventCreateSchema,
+  galleryCategorySchema,
   loginSchema,
   MAX_IMAGE_SIZE_BYTES,
   newsCreateSchema,
@@ -136,5 +137,17 @@ describe('validateImageFile', () => {
         size: MAX_IMAGE_SIZE_BYTES + 1,
       }).ok
     ).toBe(false);
+  });
+});
+
+describe('galleryCategorySchema', () => {
+  it('accepts kegiatan, prestasi, and defaults undefined to kegiatan', () => {
+    expect(galleryCategorySchema.parse('kegiatan')).toBe('kegiatan');
+    expect(galleryCategorySchema.parse('prestasi')).toBe('prestasi');
+    expect(galleryCategorySchema.parse(undefined)).toBe('kegiatan');
+  });
+
+  it('rejects unknown gallery categories', () => {
+    expect(galleryCategorySchema.safeParse('lainnya').success).toBe(false);
   });
 });

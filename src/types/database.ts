@@ -2,6 +2,8 @@ export type AdminRole = 'pembina' | 'pengurus';
 
 export type AmbalanType = 'Ki Hajar' | 'R.A Kartini';
 
+export type GalleryCategory = 'kegiatan' | 'prestasi';
+
 export interface Profile {
   id: string;
   full_name: string;
@@ -38,6 +40,7 @@ export interface GalleryItem {
   image_url: string;
   storage_path: string | null;
   caption: string;
+  category: GalleryCategory;
   uploaded_by: string | null;
   created_at: string;
 }

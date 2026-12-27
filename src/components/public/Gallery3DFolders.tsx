@@ -2,13 +2,15 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
+  Camera,
   ChevronLeft,
   ChevronRight,
   FolderOpen,
   Image as ImageIcon,
   LayoutGrid,
+  Trophy,
 } from 'lucide-react';
-import type { GalleryItem } from '@/types/database';
+import type { GalleryCategory, GalleryItem } from '@/types/database';
 import { formatDateId } from '@/lib/format';
 import { useLightboxKeyboard } from '@/hooks/use-lightbox-keyboard';
 import { cn } from '@/lib/utils';
@@ -25,38 +27,60 @@ interface Gallery3DFoldersProps {
   items: GalleryItem[];
 }
 
+type CategoryFilter = 'all' | GalleryCategory;
+
 interface GalleryFolder {
   id: string;
   title: string;
+  category: GalleryCategory;
   items: GalleryItem[];
-  accent: 'forest' | 'gold';
 }
 
 export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [viewMode, setViewMode] = useState<'folders' | 'grid'>('folders');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [activeFolder, setActiveFolder] = useState<GalleryFolder | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
 
+  const counts = useMemo(
+    () => ({
+      all: items.length,
+      kegiatan: items.filter((i) => i.category !== 'prestasi').length,
+      prestasi: items.filter((i) => i.category === 'prestasi').length,
+    }),
+    [items]
+  );
+
+  const filteredItems = useMemo(() => {
+    if (categoryFilter === 'all') return items;
+    if (categoryFilter === 'prestasi') {
+      return items.filter((i) => i.category === 'prestasi');
+    }
+    return items.filter((i) => i.category !== 'prestasi');
+  }, [items, categoryFilter]);
+
   const folders = useMemo<GalleryFolder[]>(() => {
-    const map = new Map<string, GalleryItem[]>();
-    for (const item of items) {
+    const map = new Map<string, { title: string; category: GalleryCategory; items: GalleryItem[] }>();
+    for (const item of filteredItems) {
+      const cat: GalleryCategory = item.category === 'prestasi' ? 'prestasi' : 'kegiatan';
       const date = new Date(item.created_at);
-      const key = Number.isNaN(date.getTime())
+      const monthLabel = Number.isNaN(date.getTime())
         ? 'Dokumentasi Lainnya'
         : date.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-      const existing = map.get(key) ?? [];
-      existing.push(item);
+      const key = `${cat}::${monthLabel}`;
+      const existing = map.get(key) ?? { title: monthLabel, category: cat, items: [] };
+      existing.items.push(item);
       map.set(key, existing);
     }
 
-    return Array.from(map.entries()).map(([title, groupItems], idx) => ({
-      id: `folder-${idx}`,
-      title,
-      items: groupItems,
-      accent: idx % 2 === 0 ? 'forest' : 'gold',
+    return Array.from(map.values()).map((entry, idx) => ({
+      id: `folder-${entry.category}-${idx}`,
+      title: entry.title,
+      category: entry.category,
+      items: entry.items,
     }));
-  }, [items]);
+  }, [filteredItems]);
 
   const activeItems = activeFolder?.items ?? [];
   const activeItem = activeItems[slideIndex] ?? null;
@@ -88,34 +112,67 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
     onNext: nextSlide,
   });
 
-  if (items.length === 0) {
-    return (
-      <EmptyState
-        icon={ImageIcon}
-        title="Belum ada foto kegiatan"
-        description="Album folder 3D akan terbentuk otomatis per bulan setelah Admin mengunggah dokumentasi kegiatan melalui Dashboard Admin."
-      />
-    );
-  }
+  const tabs: { value: CategoryFilter; label: string; count: number; icon: typeof Camera }[] = [
+    { value: 'all', label: 'Semua', count: counts.all, icon: ImageIcon },
+    { value: 'kegiatan', label: 'Kegiatan', count: counts.kegiatan, icon: Camera },
+    { value: 'prestasi', label: 'Prestasi', count: counts.prestasi, icon: Trophy },
+  ];
 
   return (
     <div className="space-y-8">
-      {/* Toggle tampilan */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-[var(--page-ink-2)]">
-          Menampilkan <strong className="text-[var(--page-ink)]">{items.length}</strong>{' '}
-          foto dalam{' '}
-          <strong className="text-[var(--page-ink)]">{folders.length}</strong> album.
-        </p>
+      {/* Bar Kategori Kegiatan vs Prestasi + Toggle Tampilan */}
+      <div className="flex flex-col gap-4 border-b border-[var(--page-rule)] pb-5 md:flex-row md:items-center md:justify-between">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="Filter kategori galeri"
+        >
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = categoryFilter === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setCategoryFilter(tab.value)}
+                className={cn(
+                  'inline-flex h-10 items-center gap-2 border-[1.5px] px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400',
+                  active
+                    ? tab.value === 'prestasi'
+                      ? 'border-[#0A130D] bg-[#E5B22B] text-[#0A130D] shadow-[3px_3px_0_#0A130D]'
+                      : 'border-[#0A130D] bg-[#1F5A36] text-[#F3F4F6] shadow-[3px_3px_0_#0A130D]'
+                    : 'border-[var(--page-rule)] bg-[var(--page-surface)] text-[var(--page-ink)] hover:border-secondary-400'
+                )}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span>{tab.label}</span>
+                <span
+                  className={cn(
+                    'px-1.5 py-0.5 text-xs font-bold tabular-nums',
+                    active
+                      ? tab.value === 'prestasi'
+                        ? 'bg-[#0A130D] text-[#E5B22B]'
+                        : 'bg-[#E5B22B] text-[#0A130D]'
+                      : 'bg-[var(--page-rule)]'
+                  )}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-        <div className="inline-flex items-center gap-1 rounded-full border border-[var(--page-rule)] bg-[var(--page-surface)] p-1">
+        <div className="inline-flex self-start border-[1.5px] border-[var(--page-rule)] bg-[var(--page-surface)] p-1 md:self-auto">
           <button
             type="button"
             onClick={() => setViewMode('folders')}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors',
+              'inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold transition-colors',
               viewMode === 'folders'
-                ? 'bg-secondary-400 text-primary-900'
+                ? 'bg-[#E5B22B] text-[#0A130D]'
                 : 'text-[var(--page-ink-2)] hover:text-[var(--page-ink)]'
             )}
           >
@@ -126,9 +183,9 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
             type="button"
             onClick={() => setViewMode('grid')}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors',
+              'inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold transition-colors',
               viewMode === 'grid'
-                ? 'bg-secondary-400 text-primary-900'
+                ? 'bg-[#E5B22B] text-[#0A130D]'
                 : 'text-[var(--page-ink-2)] hover:text-[var(--page-ink)]'
             )}
           >
@@ -138,8 +195,24 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
         </div>
       </div>
 
-      {viewMode === 'grid' ? (
-        <GalleryGrid items={items} />
+      {filteredItems.length === 0 ? (
+        <EmptyState
+          icon={categoryFilter === 'prestasi' ? Trophy : ImageIcon}
+          title={
+            categoryFilter === 'prestasi'
+              ? 'Belum ada foto prestasi'
+              : categoryFilter === 'kegiatan'
+                ? 'Belum ada foto kegiatan'
+                : 'Belum ada foto kegiatan & prestasi'
+          }
+          description={
+            categoryFilter === 'prestasi'
+              ? 'Dokumentasi piala, sertifikat, dan capaian kejuaraan akan tampil di sini setelah Admin mengunggah foto berkategori Prestasi.'
+              : 'Album folder 3D akan terbentuk otomatis per bulan dan kategori setelah Admin mengunggah dokumentasi melalui Dashboard Admin.'
+          }
+        />
+      ) : viewMode === 'grid' ? (
+        <GalleryGrid items={filteredItems} />
       ) : (
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {folders.map((folder) => {
@@ -147,7 +220,7 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
             const previewItems = folder.items.slice(0, 5);
             const totalCount = previewItems.length;
             const middleIndex = (totalCount - 1) / 2;
-            const isGold = folder.accent === 'gold';
+            const isPrestasi = folder.category === 'prestasi';
 
             return (
               <div
@@ -165,21 +238,40 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
                     openFolder(folder, 0);
                   }
                 }}
-                aria-label={`Buka album ${folder.title} (${folder.items.length} foto)`}
-                className="folder-3d-wrapper group relative flex min-h-[300px] cursor-pointer flex-col items-center justify-center rounded-[26px] border border-[var(--page-rule)] bg-[var(--page-surface)] p-8 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-secondary-400 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400"
-                style={{
-                  transform: isHovered ? 'scale(1.03) rotate(-1deg)' : 'scale(1) rotate(0deg)',
-                }}
+                aria-label={`Buka album ${isPrestasi ? 'Prestasi' : 'Kegiatan'} ${folder.title} (${folder.items.length} foto)`}
+                className="folder-3d-wrapper zine-card group relative flex min-h-[300px] cursor-pointer flex-col items-center justify-center p-8 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400"
+                style={
+                  {
+                    '--sh': isPrestasi ? '#E5B22B' : '#2F7D4C',
+                  } as React.CSSProperties
+                }
               >
+                {/* Badge Kategori */}
+                <span
+                  className={cn(
+                    'absolute right-4 top-4 inline-flex items-center gap-1 border-[1.5px] border-[#0A130D] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider',
+                    isPrestasi
+                      ? 'bg-[#E5B22B] text-[#0A130D]'
+                      : 'bg-[#1F5A36] text-[#F3F4F6]'
+                  )}
+                >
+                  {isPrestasi ? (
+                    <Trophy className="h-3 w-3" aria-hidden="true" />
+                  ) : (
+                    <Camera className="h-3 w-3" aria-hidden="true" />
+                  )}
+                  {isPrestasi ? 'Prestasi' : 'Kegiatan'}
+                </span>
+
                 {/* Stage Folder 3D */}
-                <div className="relative mb-5 flex h-[155px] w-[200px] items-center justify-center">
+                <div className="relative mb-5 mt-4 flex h-[155px] w-[200px] items-center justify-center">
                   {/* Back flap */}
                   <div
                     className={cn(
-                      'absolute h-24 w-32 rounded-lg border border-white/15 shadow-md transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                      isGold
-                        ? 'bg-gradient-to-br from-secondary-500 to-secondary-700'
-                        : 'bg-gradient-to-br from-primary-500 to-primary-700'
+                      'absolute h-24 w-32 border-[1.5px] border-[#0A130D] shadow-md transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                      isPrestasi
+                        ? 'bg-gradient-to-br from-[#E5B22B] to-[#A17B1E]'
+                        : 'bg-gradient-to-br from-[#2F7D4C] to-[#164428]'
                     )}
                     style={{
                       zIndex: 10,
@@ -191,8 +283,8 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
                   {/* Tab */}
                   <div
                     className={cn(
-                      'absolute h-4 w-12 rounded-t-md border-x border-t border-white/15 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                      isGold ? 'bg-secondary-600' : 'bg-primary-600'
+                      'absolute h-4 w-12 border-x-[1.5px] border-t-[1.5px] border-[#0A130D] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                      isPrestasi ? 'bg-[#C9A23A]' : 'bg-[#1F5A36]'
                     )}
                     style={{
                       top: 'calc(50% - 48px - 12px)',
@@ -230,7 +322,7 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
                               e.stopPropagation();
                               openFolder(folder, idx);
                             }}
-                            className="absolute h-24 w-20 overflow-hidden rounded-lg border border-white/25 bg-neutral-900 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                            className="absolute h-24 w-20 overflow-hidden border-[1.5px] border-[#0A130D] bg-neutral-900 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                             style={{
                               left: '-40px',
                               top: '-48px',
@@ -257,10 +349,10 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
                   {/* Front flap */}
                   <div
                     className={cn(
-                      'absolute h-24 w-32 rounded-lg border border-white/25 shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                      isGold
-                        ? 'bg-gradient-to-br from-secondary-300 to-secondary-500'
-                        : 'bg-gradient-to-br from-primary-400 to-primary-600'
+                      'absolute h-24 w-32 border-[1.5px] border-[#0A130D] shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                      isPrestasi
+                        ? 'bg-gradient-to-br from-[#F5CE5E] to-[#C9A23A]'
+                        : 'bg-gradient-to-br from-[#2F7D4C] to-[#1F5A36]'
                     )}
                     style={{
                       top: 'calc(50% - 48px + 4px)',
@@ -271,28 +363,15 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
                         : 'rotateX(0deg)',
                     }}
                   />
-                  <div
-                    className="pointer-events-none absolute h-24 w-32 rounded-lg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    style={{
-                      top: 'calc(50% - 48px + 4px)',
-                      zIndex: 31,
-                      background:
-                        'linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 60%)',
-                      transformOrigin: 'bottom center',
-                      transform: isHovered
-                        ? 'rotateX(34deg) translateY(10px)'
-                        : 'rotateX(0deg)',
-                    }}
-                  />
                 </div>
 
-                <h3 className="font-heading text-lg font-bold capitalize text-[var(--page-ink)]">
+                <h3 className="font-heading text-lg font-bold capitalize text-[#0A130D]">
                   {folder.title}
                 </h3>
-                <p className="mt-1 text-xs font-medium text-[var(--page-ink-2)]">
-                  {folder.items.length} foto dokumentasi
+                <p className="mt-1 text-xs font-medium text-[#4A524D]">
+                  {folder.items.length} foto {isPrestasi ? 'prestasi' : 'kegiatan'}
                 </p>
-                <span className="mt-3 text-[11px] font-semibold uppercase tracking-widest text-[var(--page-ink-accent)]">
+                <span className="mt-3 text-[11px] font-bold uppercase tracking-widest text-[#1F5A36]">
                   {isHovered ? 'Klik untuk membuka' : 'Arahkan / Ketuk'}
                 </span>
               </div>
@@ -312,10 +391,22 @@ export function Gallery3DFolders({ items }: Gallery3DFoldersProps) {
           {activeFolder && activeItem && (
             <>
               <div className="border-b border-neutral-800 px-5 py-3.5 pr-14">
-                <DialogTitle className="truncate font-heading text-base font-semibold text-on-primary">
-                  {activeItem.caption || activeFolder.title}
-                </DialogTitle>
-                <DialogDescription className="text-xs text-neutral-400">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider',
+                      activeFolder.category === 'prestasi'
+                        ? 'bg-[#E5B22B] text-[#0A130D]'
+                        : 'bg-[#1F5A36] text-[#F3F4F6]'
+                    )}
+                  >
+                    {activeFolder.category === 'prestasi' ? 'Prestasi' : 'Kegiatan'}
+                  </span>
+                  <DialogTitle className="truncate font-heading text-base font-semibold text-on-primary">
+                    {activeItem.caption || activeFolder.title}
+                  </DialogTitle>
+                </div>
+                <DialogDescription className="mt-1 text-xs text-neutral-400">
                   {activeFolder.title} · Foto {slideIndex + 1} dari {activeItems.length} ·{' '}
                   {formatDateId(activeItem.created_at)}
                 </DialogDescription>

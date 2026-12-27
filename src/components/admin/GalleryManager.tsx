@@ -1,15 +1,18 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  Camera,
   Image as ImageIcon,
   Trash2,
+  Trophy,
   Upload,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import type { GalleryItem } from '@/types/database';
+import type { GalleryCategory, GalleryItem } from '@/types/database';
 import { formatDateId } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -24,10 +27,18 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
   const [items, setItems] = useState<GalleryItem[]>(initialItems);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [caption, setCaption] = useState('');
+  const [category, setCategory] = useState<GalleryCategory>('kegiatan');
+  const [filter, setFilter] = useState<'all' | GalleryCategory>('all');
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
   const [deleteTarget, setDeleteTarget] = useState<GalleryItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  const visibleItems = useMemo(() => {
+    if (filter === 'all') return items;
+    if (filter === 'prestasi') return items.filter((i) => i.category === 'prestasi');
+    return items.filter((i) => i.category !== 'prestasi');
+  }, [items, filter]);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setError('');
@@ -47,6 +58,7 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
     try {
       const formData = new FormData();
       formData.append('caption', caption.trim());
+      formData.append('category', category);
       for (const file of selectedFiles) {
         formData.append('files', file);
       }
@@ -69,7 +81,11 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
-      toast.success(`${uploaded.length} foto berhasil diunggah ke galeri.`);
+      toast.success(
+        `${uploaded.length} foto berhasil diunggah ke kategori ${
+          category === 'prestasi' ? 'Prestasi' : 'Kegiatan'
+        }.`
+      );
     } catch {
       setError('Gagal menghubungi server. Silakan coba lagi.');
     } finally {
@@ -103,10 +119,12 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
   return (
     <div className="space-y-6">
       <div className="border-b border-[var(--page-rule)] pb-6">
-        <h1 className="font-heading text-[28px] font-bold text-[var(--page-ink)]">Kelola Galeri</h1>
+        <h1 className="font-heading text-[28px] font-bold text-[var(--page-ink)]">
+          Kelola Galeri Kegiatan &amp; Prestasi
+        </h1>
         <p className="mt-1 text-sm text-[var(--page-ink-2)]">
           Unggah beberapa foto sekaligus (JPG, PNG, WebP, maks. 5 MB/file) ke Supabase
-          Storage dan kelola dokumentasi publik.
+          Storage dan pisahkan antara dokumentasi kegiatan atau capaian prestasi.
         </p>
       </div>
 
@@ -124,13 +142,31 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
         )}
 
         <form onSubmit={handleUpload} className="mt-4 space-y-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div>
+              <label
+                htmlFor="gallery-category"
+                className="block text-sm font-medium text-neutral-900"
+              >
+                Kategori Foto
+              </label>
+              <select
+                id="gallery-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value as GalleryCategory)}
+                className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm text-neutral-900 [color-scheme:light] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              >
+                <option value="kegiatan">Kegiatan</option>
+                <option value="prestasi">Prestasi</option>
+              </select>
+            </div>
+
             <div>
               <label
                 htmlFor="gallery-files"
                 className="block text-sm font-medium text-neutral-900"
               >
-                Pilih File Gambar (bisa multi-file)
+                Pilih File Gambar (multi-file)
               </label>
               <input
                 ref={fileInputRef}
@@ -139,7 +175,7 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
                 multiple
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handleFileChange}
-                className="mt-1.5 block w-full cursor-pointer rounded-base border border-neutral-300 bg-white text-neutral-900 [color-scheme:light] px-3 py-2 text-sm file:mr-3 file:rounded-base file:border-0 file:bg-primary-100 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-primary-700 hover:file:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="mt-1.5 block w-full cursor-pointer rounded-base border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 [color-scheme:light] file:mr-3 file:rounded-base file:border-0 file:bg-primary-100 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-primary-700 hover:file:bg-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               />
               {selectedFiles.length > 0 && (
                 <p className="mt-1.5 text-xs text-neutral-600">
@@ -161,9 +197,13 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
                 type="text"
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
-                placeholder="Contoh: Apel Pembukaan Latihan Gabungan"
+                placeholder={
+                  category === 'prestasi'
+                    ? 'Contoh: Juara 1 Pionering AGP 2026'
+                    : 'Contoh: Apel Pembukaan Latihan Gabungan'
+                }
                 maxLength={300}
-                className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white text-neutral-900 [color-scheme:light] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="mt-1.5 h-10 w-full rounded-base border border-neutral-300 bg-white px-3 text-sm text-neutral-900 [color-scheme:light] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               />
             </div>
           </div>
@@ -177,45 +217,96 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
         </form>
       </Card>
 
-      {items.length === 0 ? (
+      {/* Filter daftar galeri di dashboard */}
+      <div className="flex flex-wrap items-center gap-2">
+        {(
+          [
+            { value: 'all', label: `Semua (${items.length})` },
+            {
+              value: 'kegiatan',
+              label: `Kegiatan (${items.filter((i) => i.category !== 'prestasi').length})`,
+            },
+            {
+              value: 'prestasi',
+              label: `Prestasi (${items.filter((i) => i.category === 'prestasi').length})`,
+            },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.value}
+            type="button"
+            onClick={() => setFilter(tab.value)}
+            className={cn(
+              'h-9 border-[1.5px] px-3.5 text-xs font-bold transition-colors',
+              filter === tab.value
+                ? tab.value === 'prestasi'
+                  ? 'border-[#0A130D] bg-[#E5B22B] text-[#0A130D]'
+                  : 'border-[#0A130D] bg-[#1F5A36] text-[#F3F4F6]'
+                : 'border-[var(--page-rule)] bg-[var(--page-surface)] text-[var(--page-ink)] hover:border-secondary-400'
+            )}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {visibleItems.length === 0 ? (
         <EmptyState
-          icon={ImageIcon}
-          title="Galeri masih kosong"
-          description="Unggah dokumentasi foto kegiatan pertama Anda melalui formulir di atas."
+          icon={filter === 'prestasi' ? Trophy : ImageIcon}
+          title="Belum ada foto pada kategori ini"
+          description="Unggah dokumentasi foto kegiatan atau prestasi melalui formulir di atas."
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <Card key={item.id} className="flex flex-col overflow-hidden">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
-                <img
-                  src={item.image_url}
-                  alt={item.caption || 'Foto galeri'}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-                <div>
-                  <p className="line-clamp-2 text-sm font-medium text-neutral-900">
-                    {item.caption || 'Tanpa keterangan'}
-                  </p>
-                  <p className="mt-1 text-xs text-neutral-500">
-                    {formatDateId(item.created_at)}
-                  </p>
+          {visibleItems.map((item) => {
+            const isPrestasi = item.category === 'prestasi';
+            return (
+              <Card key={item.id} className="flex flex-col overflow-hidden">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                  <img
+                    src={item.image_url}
+                    alt={item.caption || 'Foto galeri'}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  <span
+                    className={cn(
+                      'absolute left-2.5 top-2.5 inline-flex items-center gap-1 border border-[#0A130D] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider',
+                      isPrestasi
+                        ? 'bg-[#E5B22B] text-[#0A130D]'
+                        : 'bg-[#1F5A36] text-[#F3F4F6]'
+                    )}
+                  >
+                    {isPrestasi ? (
+                      <Trophy className="h-3 w-3" aria-hidden="true" />
+                    ) : (
+                      <Camera className="h-3 w-3" aria-hidden="true" />
+                    )}
+                    {isPrestasi ? 'Prestasi' : 'Kegiatan'}
+                  </span>
                 </div>
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={() => setDeleteTarget(item)}
-                  className="w-full"
-                >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Hapus Foto
-                </Button>
-              </div>
-            </Card>
-          ))}
+                <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+                  <div>
+                    <p className="line-clamp-2 text-sm font-medium text-neutral-900">
+                      {item.caption || 'Tanpa keterangan'}
+                    </p>
+                    <p className="mt-1 text-xs text-neutral-500">
+                      {formatDateId(item.created_at)}
+                    </p>
+                  </div>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={() => setDeleteTarget(item)}
+                    className="w-full"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Hapus Foto
+                  </Button>
+                </div>
+              </Card>
+            );
+          })}
         </div>
       )}
 

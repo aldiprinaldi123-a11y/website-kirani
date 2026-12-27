@@ -1,19 +1,27 @@
 import { AppError } from '@/lib/http';
-import { galleryCaptionSchema, validateImageFile } from '@/lib/validators/schemas';
+import {
+  galleryCaptionSchema,
+  galleryCategorySchema,
+  validateImageFile,
+} from '@/lib/validators/schemas';
 import * as galleryRepo from '@/repositories/gallery.repository';
-import type { GalleryItem } from '@/types/database';
+import type { GalleryCategory, GalleryItem } from '@/types/database';
 
 const MAX_FILES_PER_UPLOAD = 10;
 
-export async function getGalleryList(limit?: number): Promise<GalleryItem[]> {
-  return galleryRepo.listGallery(limit);
+export async function getGalleryList(
+  limit?: number,
+  category?: GalleryCategory
+): Promise<GalleryItem[]> {
+  return galleryRepo.listGallery(limit, category);
 }
 
 export async function uploadGalleryImages(
   accessToken: string,
   userId: string,
   files: File[],
-  rawCaption?: string
+  rawCaption?: string,
+  rawCategory?: string
 ): Promise<GalleryItem[]> {
   if (files.length === 0) {
     throw new AppError('Pilih minimal satu file gambar untuk diunggah.', 400);
@@ -24,6 +32,7 @@ export async function uploadGalleryImages(
   }
 
   const caption = galleryCaptionSchema.parse(rawCaption ?? '');
+  const category = galleryCategorySchema.parse(rawCategory || 'kegiatan');
 
   for (const file of files) {
     const check = validateImageFile(file);
@@ -41,6 +50,7 @@ export async function uploadGalleryImages(
         image_url: uploaded.publicUrl,
         storage_path: uploaded.storagePath,
         caption,
+        category,
         uploaded_by: userId,
       });
       createdItems.push(item);

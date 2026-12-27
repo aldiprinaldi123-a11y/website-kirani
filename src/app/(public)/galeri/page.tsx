@@ -7,9 +7,9 @@ import { Gallery3DFolders } from '@/components/public/Gallery3DFolders';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Galeri Foto',
+  title: 'Galeri Kegiatan & Prestasi',
   description:
-    'Dokumentasi foto kegiatan Pramuka SMKN 1 Soreang dalam tampilan Folder 3D interaktif dan grid foto.',
+    'Dokumentasi foto kegiatan dan capaian prestasi Pramuka SMKN 1 Soreang dalam tampilan Folder 3D interaktif dan grid foto.',
 };
 
 export default async function GaleriPage() {
@@ -19,17 +19,17 @@ export default async function GaleriPage() {
     <div className="mx-auto max-w-[1240px] px-4 py-10 sm:px-6 sm:py-14">
       <header className="border-b border-[var(--page-rule)] pb-8">
         <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--page-ink-3)]">
-          Galeri Kegiatan
+          Dokumentasi &amp; Capaian
         </p>
         <h1 className="mt-3 text-[clamp(2.4rem,5vw,4.4rem)] font-bold leading-[0.95] tracking-[-0.045em] text-[var(--page-ink)]">
-          Dokumentasi{' '}
+          Galeri{' '}
           <em className="font-serif text-[1.08em] font-normal italic text-[var(--page-ink-accent)]">
-            foto
+            kegiatan &amp; prestasi
           </em>
         </h1>
         <p className="mt-3 max-w-[68ch] text-base text-[var(--page-ink-2)]">
-          Arahkan kursor ke album Folder 3D untuk melihat pratinjau kartu foto, atau beralih
-          ke tampilan Grid Foto.
+          Jelajahi arsip dokumentasi kegiatan rutin maupun capaian prestasi Ambalan Ki
+          Hajar Dewantara dan R.A Kartini dalam tampilan Folder 3D atau Grid Foto.
         </p>
       </header>
 

@@ -84,17 +84,23 @@ create table if not exists public.events (
 
 create index if not exists idx_events_date_start on public.events (date_start asc);
 
--- 4. Tabel gallery (Galeri Foto)
+-- 4. Tabel gallery (Galeri Foto Kegiatan & Prestasi)
 create table if not exists public.gallery (
   id uuid primary key default gen_random_uuid(),
   image_url text not null,
   storage_path text,
   caption text not null default '',
+  category text not null default 'kegiatan' check (category in ('kegiatan', 'prestasi')),
   uploaded_by uuid references public.profiles (id) on delete set null,
   created_at timestamptz not null default now()
 );
 
+alter table public.gallery
+  add column if not exists category text not null default 'kegiatan'
+  check (category in ('kegiatan', 'prestasi'));
+
 create index if not exists idx_gallery_created_at on public.gallery (created_at desc);
+create index if not exists idx_gallery_category on public.gallery (category, created_at desc);
 
 -- 5. Tabel board_members (Struktur Pengurus)
 create table if not exists public.board_members (
